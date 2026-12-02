@@ -1,7 +1,7 @@
 // Sitewide schema.org nodes. Every page that outputs JSON-LD imports these so the
 // Organization, Person and WebSite nodes (and their @id values) stay identical everywhere.
-// Link direction is one way on purpose: ProfessionalService.founder -> Person. Person has no
-// worksFor back to the organisation, which would create a reference loop.
+// Organization.founder and Person.worksFor point at each other by @id only (never nested
+// objects), so there is no nesting loop: each node is defined once and referenced by id.
 
 export const SITE_URL = 'https://growpha.com';
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -30,8 +30,10 @@ export const person = {
 	'@id': PERSON_ID,
 	name: 'Fadil İleri',
 	alternateName: 'Fadil Ileri',
-	jobTitle: 'Founder, Technical SEO & Digital Growth Strategist',
+	jobTitle: 'Founder of Growpha · Technical SEO & Digital Growth Strategist',
+	image: `${SITE_URL}/images/fadil-ileri.webp`,
 	url: `${SITE_URL}/who-am-i/`,
+	worksFor: { '@id': ORG_ID },
 	sameAs: ['https://www.linkedin.com/in/fadilileri34/', 'https://fadilileri.com/'],
 	knowsAbout: [
 		'Generative engine optimisation',

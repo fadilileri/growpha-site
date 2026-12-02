@@ -9,7 +9,7 @@ import { organization, person, website } from '../utils/schema';
 
 const stats = [
 	{ value: '10+', label: 'Years in technical SEO and digital growth' },
-	{ value: '47+', label: 'Clients across e-commerce, SaaS, finance, and enterprise' },
+	{ value: '200+', label: 'Projects across e-commerce, SaaS, finance, and enterprise' },
 	{ value: '3x', label: 'Organic clicks for an e-commerce client after a technical and content fix' },
 	{ value: '#1', label: 'Rankings achieved in highly competitive categories' },
 ];
@@ -104,7 +104,7 @@ const whyWork = [
 						<div class="wai-hero-copy">
 							<div class="section-label"><span class="status-dot"></span>Founder &amp; Principal — Based in Dubai, UAE</div>
 							<h1 class="wai-h1">Fadil İleri</h1>
-							<p class="wai-role">Technical SEO &amp; <span class="text-gradient-orange">Digital Growth Strategist.</span></p>
+							<p class="wai-role">Founder of Growpha · Technical SEO &amp; <span class="text-gradient-orange">Digital Growth Strategist.</span></p>
 							<p class="wai-lead">
 								I am Fadil İleri, an SEO expert in Dubai and the founder of Growpha. I am a technical SEO and
 								digital growth strategist with over 10 years of experience working with e-commerce brands, enterprise websites,
@@ -116,6 +116,11 @@ const whyWork = [
 								<a href="/contact/" class="ghero-btn-primary">Work with Fadil</a>
 								<a href="/services/seo/" class="ghero-btn-ghost">View Services</a>
 							</div>
+							<p class="wai-elsewhere">
+								<a href="https://www.linkedin.com/in/fadilileri34/" rel="me noopener" target="_blank">LinkedIn</a>
+								<span aria-hidden="true">·</span>
+								More about me: <a href="https://fadilileri.com/" rel="me noopener" target="_blank">fadilileri.com</a>
+							</p>
 						</div>
 						<div class="wai-portrait-card">
 							<Image src={avatar} alt="Fadil İleri, founder of Growpha" width={420} height={420} class="wai-portrait-img" />
@@ -368,6 +373,22 @@ const whyWork = [
 	}
 	.wai-lead a:hover {
 		color: var(--growpha-orange);
+	}
+	.wai-elsewhere {
+		margin: 20px 0 0;
+		font-size: 0.9375rem;
+		color: var(--growpha-text-muted);
+	}
+	.wai-elsewhere a {
+		color: var(--growpha-orange);
+		text-decoration: none;
+		font-weight: 600;
+	}
+	.wai-elsewhere a:hover {
+		text-decoration: underline;
+	}
+	.wai-elsewhere span {
+		margin: 0 6px;
 	}
 	.wai-hero-actions {
 		display: flex;

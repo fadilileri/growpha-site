@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { computeMetrics } from '../utils/readingMetrics';
 import { extractFaq } from '../utils/blogFaq';
+import AuthorBox from '../components/blog/AuthorBox.astro';
 import { SITE_URL, ORG_ID, PERSON_ID, WEBSITE_ID, organization, person, website } from '../utils/schema';
 
 type Props = CollectionEntry<'blog'>['data'] & { rawBody?: string; postSlug?: string };
@@ -26,8 +27,14 @@ const {
 
 const metrics = computeMetrics(rawBody);
 
-const isoDay = (d?: Date) =>
-	d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : undefined;
+const pad = (n: number) => String(n).padStart(2, '0');
+// Posts only carry a date, so every timestamp is set to 09:00 Dubai time on that day.
+const isoDateTime = (d?: Date) =>
+	d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T09:00:00+04:00` : undefined;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const humanDate = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const publishedIso = isoDateTime(pubDate);
+const modifiedIso = isoDateTime(updatedDate ?? pubDate);
 
 const faqItems = postSlug ? extractFaq(rawBody) : [];
 
@@ -48,8 +55,8 @@ const postSchema = postUrl
 					description,
 					url: postUrl,
 					inLanguage: 'en-AE',
-					datePublished: isoDay(pubDate),
-					dateModified: isoDay(updatedDate ?? pubDate),
+					datePublished: publishedIso,
+					dateModified: modifiedIso,
 					...(heroImage ? { image: new URL(heroImage.src, SITE_URL).href } : {}),
 					author: { '@id': PERSON_ID },
 					publisher: { '@id': ORG_ID },
@@ -119,7 +126,16 @@ const tabs = [
 
 <html lang="en">
 	<head>
-		<BaseHead title={metaTitle ?? title} description={description} image={postSlug ? heroImage : undefined} schema={postSchema} />
+		<BaseHead
+			title={metaTitle ?? title}
+			description={description}
+			image={postSlug ? heroImage : undefined}
+			schema={postSchema}
+			ogType={postSlug ? 'article' : 'website'}
+			articlePublished={postSlug ? publishedIso : undefined}
+			articleModified={postSlug ? modifiedIso : undefined}
+			articleAuthor={postSlug ? `${SITE_URL}/who-am-i/` : undefined}
+		/>
 	</head>
 	<body>
 		<Header />
@@ -135,6 +151,19 @@ const tabs = [
 
 				<div class="bd-category">{category}</div>
 				<h1 class="bd-title">{title}</h1>
+				{
+					postSlug && pubDate && (
+						<p class="bd-byline">
+							By <a href="/who-am-i/">Fadil İleri</a> · Published <time datetime={publishedIso}>{humanDate(pubDate)}</time>
+							{updatedDate && (
+								<>
+									{' '}
+									· Updated <time datetime={modifiedIso}>{humanDate(updatedDate)}</time>
+								</>
+							)}
+						</p>
+					)
+				}
 				<div class="bd-meta">
 					<span set:html={icons.clock} />
 					{metrics.readingTimeMinutes} min read
@@ -276,6 +305,8 @@ const tabs = [
 							<div class="bd-empty">AI content quality assessment has not been generated for this article yet.</div>
 						)}
 					</div>
+
+					{postSlug && <AuthorBox />}
 				</div>
 
 				<aside class="detail-sidebar">
@@ -401,6 +432,19 @@ const tabs = [
 		color: var(--growpha-text-primary);
 		margin: 0 0 20px;
 		max-width: 900px;
+	}
+	.bd-byline {
+		margin: 0 0 12px;
+		font-size: 0.9375rem;
+		color: var(--growpha-text-muted);
+	}
+	.bd-byline a {
+		color: var(--growpha-text-primary);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.bd-byline a:hover {
+		color: var(--growpha-orange);
 	}
 	.bd-meta {
 		display: flex;

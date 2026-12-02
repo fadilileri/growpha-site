@@ -21,6 +21,13 @@ interface Props {
 	locale?: string;
 	/** Full JSON-LD document for the page. Defaults to the sitewide Organization + WebSite graph. */
 	schema?: Record<string, unknown>;
+	/** og:type. Blog posts pass 'article' together with the article* props. */
+	ogType?: 'website' | 'article';
+	/** ISO 8601 with time and offset, e.g. 2026-12-02T09:00:00+04:00. */
+	articlePublished?: string;
+	articleModified?: string;
+	/** Absolute URL of the author's profile page. */
+	articleAuthor?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -35,6 +42,10 @@ const {
 	ogDescription = description,
 	locale = 'en_AE',
 	schema,
+	ogType = 'website',
+	articlePublished,
+	articleModified,
+	articleAuthor,
 } = Astro.props;
 
 const socialImage = ogImage ? new URL(ogImage, Astro.site) : new URL(image.src, Astro.url);
@@ -69,7 +80,10 @@ const jsonLd = schema ?? sitewideSchema;
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+{ogType === 'article' && articlePublished && <meta property="article:published_time" content={articlePublished} />}
+{ogType === 'article' && articleModified && <meta property="article:modified_time" content={articleModified} />}
+{ogType === 'article' && articleAuthor && <meta property="article:author" content={articleAuthor} />}
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={ogDescription} />
