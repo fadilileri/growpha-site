@@ -101,7 +101,7 @@ const tabs = [
 
 <html lang="en">
 	<head>
-		<BaseHead title={metaTitle ?? title} description={description} schema={postSchema} />
+		<BaseHead title={metaTitle ?? title} description={description} image={postSlug ? heroImage : undefined} schema={postSchema} />
 	</head>
 	<body>
 		<Header />
