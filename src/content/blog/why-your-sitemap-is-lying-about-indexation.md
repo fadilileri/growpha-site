@@ -76,7 +76,7 @@ This segment-level view is what separates "our indexation rate looks fine" from 
 
 A sitemap containing only canonical, indexable, genuinely wanted URLs recovers trust with Google faster than one that keeps growing. That means dropping parameterised and filtered variants, removing anything already carrying a noindex tag (listing a noindexed URL in the sitemap sends a contradictory signal), and cutting pages so thin they were never going to earn a place in the index regardless of technical health. Past a few thousand URLs, splitting the sitemap by section makes this an easier ongoing check, since a drop in one segment's indexed rate becomes visible without wading through the entire file.
 
-None of this replaces [content quality work](https://growpha.com/services/content-marketing/). A pruned sitemap does not make a thin page rank on its own. What it does is stop diluting the signal Google reads from every other URL sitting next to it, which is often the difference between a page getting a fair crawl and getting ignored by default.
+None of this replaces [content quality work](https://growpha.com/services/content-marketing/). A pruned sitemap does not make a thin page rank on its own. What it does is stop diluting the signal Google reads from every other URL sitting next to it, which is often the difference between a page getting a fair crawl and getting ignored by default. On sites that serve several countries, check the same URL list against your [hreflang annotations](https://growpha.com/blog/hreflang-mistakes-international-rankings/): hreflang that points at redirected or non-canonical URLs gets ignored too.
 
 ## Where this connects to crawl budget
 

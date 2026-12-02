@@ -59,7 +59,7 @@ That's where audience research earns its place in the process rather than being 
 
 Not every gap is worth filling immediately. A genuine gap with low competition and clear buying intent behind it, someone asking a specific implementation question right before a purchase decision, should get written before a broader, more competitive topic that would take months to rank for even without direct competition. Weighing gaps by realistic opportunity against the effort a piece would take, rather than by search volume alone, keeps a content calendar from filling up with easy-to-write pieces that don't move anything commercially.
 
-A gap worth chasing usually has three things lined up at once: real, demonstrated demand from a source outside keyword tools, low or no direct competition for that specific angle, and a plausible link to a buying decision rather than pure curiosity. Missing any one of the three doesn't disqualify a topic, but it changes how much priority it deserves relative to everything else competing for the same production slot.
+A gap worth chasing usually has three things lined up at once: real, demonstrated demand from a source outside keyword tools, low or no direct competition for that specific angle, and a plausible link to a buying decision rather than pure curiosity. Missing any one of the three doesn't disqualify a topic, but it changes how much priority it deserves relative to everything else competing for the same production slot. Check the format as well as the topic: if a query's results page is full of videos, [a YouTube video may do more work than an article](https://growpha.com/blog/youtube-search-vs-google-search-strategy/).
 
 ## Feeding it into the calendar
 
