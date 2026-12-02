@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { computeMetrics } from '../utils/readingMetrics';
+import { extractFaq } from '../utils/blogFaq';
 import { SITE_URL, ORG_ID, PERSON_ID, WEBSITE_ID, organization, person, website } from '../utils/schema';
 
 type Props = CollectionEntry<'blog'>['data'] & { rawBody?: string; postSlug?: string };
@@ -28,7 +29,9 @@ const metrics = computeMetrics(rawBody);
 const isoDay = (d?: Date) =>
 	d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : undefined;
 
-// BlogPosting + BreadcrumbList for real blog posts only (this layout is also used by /services/).
+const faqItems = postSlug ? extractFaq(rawBody) : [];
+
+// BlogPosting + BreadcrumbList (+ FAQPage when the post has a FAQ section) for real blog posts only (this layout is also used by /services/).
 const postUrl = postSlug ? `${SITE_URL}/blog/${postSlug}/` : undefined;
 const postSchema = postUrl
 	? {
@@ -62,6 +65,21 @@ const postSchema = postUrl
 						{ '@type': 'ListItem', position: 3, name: title, item: postUrl },
 					],
 				},
+				...(faqItems.length
+					? [
+							{
+								'@type': 'FAQPage',
+								'@id': `${postUrl}#faq`,
+								url: postUrl,
+								isPartOf: { '@id': `${postUrl}#article` },
+								mainEntity: faqItems.map((f) => ({
+									'@type': 'Question',
+									name: f.question,
+									acceptedAnswer: { '@type': 'Answer', text: f.answer },
+								})),
+							},
+						]
+					: []),
 			],
 		}
 	: undefined;
