@@ -3,7 +3,7 @@ title: 'How a Crawl Budget Audit Finds Crawl Budget Waste'
 metaTitle: 'How a Crawl Budget Audit Finds Crawl Budget Waste | Growpha'
 description: 'Crawl budget problems rarely announce themselves. They show up as slow indexation and stale content until you find where the budget is being spent.'
 pubDate: 'Apr 3 2025'
-heroImage: '../../assets/blog-placeholder-4.jpg'
+heroImage: '../../assets/blog/crawl-budget-audit.jpg'
 category: 'Technical SEO'
 keywords: ['crawl budget audit', 'crawl budget waste', 'log file analysis']
 aiSummary:

@@ -3,7 +3,7 @@ title: 'Wikipedia Notability Guidelines Explained'
 metaTitle: 'Wikipedia Notability Guidelines Explained | Growpha'
 description: "Most businesses that want a Wikipedia page do not yet meet notability guidelines. Here's what qualifies, in plain terms."
 pubDate: 'Sep 6 2026'
-heroImage: '../../assets/blog-placeholder-2.jpg'
+heroImage: '../../assets/blog/wikipedia-notability-guidelines-what-qualifies.jpg'
 category: 'Wikipedia Creation'
 keywords: ['wikipedia notability guidelines', 'wikipedia notability requirements business', 'does my business qualify for wikipedia']
 aiSummary:

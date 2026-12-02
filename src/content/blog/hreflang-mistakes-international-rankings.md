@@ -3,7 +3,7 @@ title: 'Hreflang Mistakes and International Rankings'
 metaTitle: 'Hreflang Mistakes and International Rankings | Growpha'
 description: 'Hreflang is one of the most misimplemented tags in SEO. Here are the specific mistakes fragmenting your international search visibility.'
 pubDate: 'Sep 1 2026'
-heroImage: '../../assets/blog-placeholder-2.jpg'
+heroImage: '../../assets/blog/hreflang-mistakes-international-rankings.jpg'
 category: 'International SEO'
 keywords: ['hreflang tags', 'hreflang mistakes', 'hreflang implementation guide']
 aiSummary:

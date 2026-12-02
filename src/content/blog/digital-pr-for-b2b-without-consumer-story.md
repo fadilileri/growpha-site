@@ -3,6 +3,7 @@ title: 'Digital PR for B2B Without a Consumer Story'
 metaTitle: 'Digital PR for B2B Without a Consumer Story | Growpha'
 description: "B2B brands can't rely on consumer-friendly viral hooks. Here's how digital PR works for B2B companies without a mass-market story."
 pubDate: 'Sep 1 2026'
+heroImage: '../../assets/blog/digital-pr-for-b2b-without-consumer-story.jpg'
 category: 'Off-Page SEO'
 keywords: ['b2b link building', 'b2b digital pr strategy', 'b2b link building without data study']
 aiSummary:

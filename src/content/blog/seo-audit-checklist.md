@@ -3,7 +3,7 @@ title: 'The SEO Audit Checklist for Revenue Issues'
 metaTitle: 'The SEO Audit Checklist for Revenue Issues | Growpha'
 description: 'Most SEO audits produce 200 issues with no prioritisation. This framework separates what is costing you rankings from what is just noise.'
 pubDate: 'Feb 18 2025'
-heroImage: '../../assets/blog-placeholder-2.jpg'
+heroImage: '../../assets/blog/seo-audit-checklist.jpg'
 category: 'Technical SEO'
 ---
 

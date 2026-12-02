@@ -3,7 +3,7 @@ title: 'GBP Optimisation for Dubai Free Zones'
 metaTitle: 'GBP Optimisation for Dubai Free Zones | Growpha'
 description: "Free zone businesses face specific GBP verification and category challenges. Here's how to optimise a Google Business Profile properly in Dubai."
 pubDate: 'Sep 1 2026'
-heroImage: '../../assets/blog-placeholder-3.jpg'
+heroImage: '../../assets/blog/google-business-profile-dubai-free-zone.jpg'
 category: 'Local SEO'
 keywords: ['google business profile optimization', 'gbp optimization dubai', 'free zone business local seo']
 aiSummary:

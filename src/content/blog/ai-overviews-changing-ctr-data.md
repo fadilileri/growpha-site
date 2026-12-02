@@ -3,7 +3,7 @@ title: "AI Overviews and the Real CTR Data"
 metaTitle: "AI Overviews and the Real CTR Data | Growpha"
 description: "AI Overviews are measurably reducing organic click-through rates for many query types. Here's what the current data shows."
 pubDate: 'Sep 6 2026'
-heroImage: '../../assets/blog-placeholder-3.jpg'
+heroImage: '../../assets/blog/ai-overviews-changing-ctr-data.jpg'
 category: 'AI/LLM SEO'
 keywords: ['ai overviews seo', 'ai overviews ctr impact', 'google ai overviews data']
 aiSummary:
