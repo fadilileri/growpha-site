@@ -4,6 +4,7 @@ import mdx from '@astrojs/mdx';
 import { defineConfig, fontProviders } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
+import rehypeTableWrap from './src/plugins/rehype-table-wrap.mjs';
 
 // https://astro.build/config
 // Sitemaps are hand-rolled as endpoints (src/pages/sitemap-*.xml.js), split by
@@ -12,6 +13,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://growpha.com',
   integrations: [mdx()],
+
+  markdown: {
+    rehypePlugins: [rehypeTableWrap],
+  },
 
   redirects: {
     '/about': '/who-am-i',
