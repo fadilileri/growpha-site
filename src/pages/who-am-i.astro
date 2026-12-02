@@ -5,13 +5,13 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ToolsMarquee from '../components/service/ToolsMarquee.astro';
+import { siteTools } from '../utils/siteTools';
 import { organization, person, website } from '../utils/schema';
 
 const stats = [
 	{ value: '10+', label: 'Years in technical SEO and digital growth' },
 	{ value: '200+', label: 'Projects across e-commerce, SaaS, finance, and enterprise' },
 	{ value: '3x', label: 'Organic clicks for an e-commerce client after a technical and content fix' },
-	{ value: '#1', label: 'Rankings achieved in highly competitive categories' },
 ];
 
 const schema = { '@context': 'https://schema.org', '@graph': [organization, person, website] };
@@ -38,19 +38,6 @@ const coreExpertise = [
 	'SEO automation & Python workflows',
 	'Google Search Console & GA4 analysis',
 	'Screaming Frog & log file analysis',
-];
-
-const tools = [
-	{ title: 'SEMrush', src: 'https://cdn.simpleicons.org/semrush/ffffff' },
-	{ title: 'Ahrefs', initials: 'AH' },
-	{ title: 'Search Console', src: 'https://cdn.simpleicons.org/googlesearchconsole/ffffff' },
-	{ title: 'Analytics', src: 'https://cdn.simpleicons.org/googleanalytics/ffffff' },
-	{ title: 'n8n', src: 'https://cdn.simpleicons.org/n8n/ffffff' },
-	{ title: 'Make', src: 'https://cdn.simpleicons.org/make/ffffff' },
-	{ title: 'Shopify', src: 'https://cdn.simpleicons.org/shopify/ffffff' },
-	{ title: 'WordPress', src: 'https://cdn.simpleicons.org/wordpress/ffffff' },
-	{ title: 'OpenAI', initials: 'AI' },
-	{ title: 'Screaming Frog', initials: 'SF' },
 ];
 
 const sectors = [
@@ -213,7 +200,7 @@ const whyWork = [
 						</div>
 					</div>
 					<div>
-						<ToolsMarquee label="Platforms & Tools" tools={tools} />
+						<ToolsMarquee label="Platforms & Tools" tools={siteTools} />
 						<div class="wai-sectors-label">Sectors</div>
 						<div class="wai-sectors-list">
 							{sectors.map((s) => (
@@ -440,12 +427,12 @@ const whyWork = [
 	}
 	.wai-stats-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: 1fr;
 		gap: 24px;
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 640px) {
 		.wai-stats-grid {
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 	.wai-stat {

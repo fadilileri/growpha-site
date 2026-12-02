@@ -7,7 +7,7 @@ heroImage: '../../assets/blog/seo-audit-checklist.jpg'
 category: 'Technical SEO'
 ---
 
-A 200-item audit spreadsheet is not a strategy — it is a way to make a client feel like they got their money's worth while giving their team no idea what to actually fix first. Most audit tools flag every deviation from best practice with equal weight. A missing alt tag on a footer icon and a robots.txt line blocking your entire product catalogue show up as the same severity of "issue." They are not the same problem.
+A 200-item audit spreadsheet is not a strategy — it is a way to make a client feel like they got their money's worth while giving their team no idea what to actually fix first. Most audit tools flag every deviation from best practice with equal weight. A missing alt tag on a footer icon and a robots.txt line blocking your entire product catalogue show up as the same severity of "issue." They are not the same problem. Before you compare quotes, read [how much SEO costs in Dubai](https://growpha.com/blog/seo-cost-dubai/).
 
 ## Start with crawlability and indexation, not content
 

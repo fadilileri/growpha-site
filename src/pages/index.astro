@@ -3,9 +3,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import HeroVisual from '../assets/brand/growpha-hero-visual.webp';
-import AhrefsLogo from '../assets/brand/tools/ahrefs.png';
-import OpenAiLogo from '../assets/brand/tools/openai.webp';
-import ScreamingFrogLogo from '../assets/brand/tools/screamingfrog.webp';
+import ToolsMarquee from '../components/service/ToolsMarquee.astro';
+import { siteTools } from '../utils/siteTools';
 import { Image } from 'astro:assets';
 
 const trustItems = ['Based in Dubai, UAE', 'AI-native workflows', 'Technical-first approach'];
@@ -186,7 +185,6 @@ const statsBar = [
 	{ value: 3, suffix: 'x', label: 'Organic Clicks, Client Case' },
 	{ value: 200, suffix: '+', label: 'Projects' },
 	{ value: 10, suffix: '+', label: 'Years in Search' },
-	{ value: 98, suffix: '%', label: 'Client Retention' },
 ];
 
 const industryTags = [
@@ -197,20 +195,6 @@ const industryTags = [
 	'Professional Services',
 	'Finance & Legal',
 ];
-
-const tools = [
-	{ title: 'SEMrush', src: 'https://cdn.simpleicons.org/semrush/ffffff', invert: false },
-	{ title: 'Ahrefs', src: AhrefsLogo.src, invert: true },
-	{ title: 'Search Console', src: 'https://cdn.simpleicons.org/googlesearchconsole/ffffff', invert: false },
-	{ title: 'Analytics', src: 'https://cdn.simpleicons.org/googleanalytics/ffffff', invert: false },
-	{ title: 'n8n', src: 'https://cdn.simpleicons.org/n8n/ffffff', invert: false },
-	{ title: 'Make', src: 'https://cdn.simpleicons.org/make/ffffff', invert: false },
-	{ title: 'Shopify', src: 'https://cdn.simpleicons.org/shopify/ffffff', invert: false },
-	{ title: 'WordPress', src: 'https://cdn.simpleicons.org/wordpress/ffffff', invert: false },
-	{ title: 'OpenAI', src: OpenAiLogo.src, invert: true },
-	{ title: 'Screaming Frog', src: ScreamingFrogLogo.src, invert: true },
-];
-const toolsLoop = [...tools, ...tools];
 ---
 
 <!doctype html>
@@ -265,10 +249,6 @@ const toolsLoop = [...tools, ...tools];
 								<div class="metric-value">3x</div>
 								<div class="metric-label">Organic Clicks, Client Case</div>
 							</div>
-							<div class="metric-card metric-card-tr">
-								<div class="metric-value" style="font-size: 1.5rem;">#1</div>
-								<div class="metric-label">Rankings Achieved</div>
-							</div>
 						</div>
 					</div>
 				</div>
@@ -295,25 +275,7 @@ const toolsLoop = [...tools, ...tools];
 				</div>
 			</section>
 
-			<div class="tools-strip">
-				<div class="tools-strip-label">Tools &amp; platforms we work with</div>
-				<div class="tools-scroll-wrap">
-					<div class="tools-fade tools-fade-left"></div>
-					<div class="tools-fade tools-fade-right"></div>
-					<div class="tools-scroll-track">
-						{
-							toolsLoop.map((tool) => (
-								<div class="tools-logo-item" title={tool.title}>
-									<div class="tools-logo-icon">
-										<img src={tool.src} alt={tool.title} class:list={{ 'tools-logo-invert': tool.invert }} />
-									</div>
-									<span>{tool.title}</span>
-								</div>
-							))
-						}
-					</div>
-				</div>
-			</div>
+			<ToolsMarquee label="Tools & platforms we work with" tools={siteTools} size="lg" />
 
 			<section class="services-section">
 				<div class="gp-container">
@@ -754,11 +716,6 @@ const toolsLoop = [...tools, ...tools];
 		bottom: -20px;
 		min-width: 140px;
 	}
-	.metric-card-tr {
-		right: -16px;
-		top: 32px;
-		min-width: 130px;
-	}
 	.metric-value {
 		font-family: var(--font-heading);
 		font-weight: 800;
@@ -1092,13 +1049,13 @@ const toolsLoop = [...tools, ...tools];
 	}
 	.stats-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 24px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
 		margin-bottom: 32px;
 	}
 	@media (min-width: 768px) {
 		.stats-grid {
-			grid-template-columns: repeat(4, 1fr);
+			gap: 24px;
 		}
 	}
 	.stats-bar .metric-card {
@@ -1110,8 +1067,18 @@ const toolsLoop = [...tools, ...tools];
 		padding: 0;
 		box-shadow: none;
 	}
+	/* Three columns on a phone: let the label wrap instead of running into the next column. */
+	.stats-bar .metric-label {
+		white-space: normal;
+		text-wrap: balance;
+	}
 	.metric-value.big {
-		font-size: 2.75rem;
+		font-size: 2rem;
+	}
+	@media (min-width: 640px) {
+		.metric-value.big {
+			font-size: 2.75rem;
+		}
 	}
 	.section-divider {
 		background: rgba(255, 255, 255, 0.06);
@@ -1138,102 +1105,6 @@ const toolsLoop = [...tools, ...tools];
 		font-family: var(--font-heading);
 		font-size: 0.6875rem;
 		font-weight: 600;
-	}
-
-	/* Tools marquee (exact match) */
-	.tools-strip {
-		background: var(--growpha-surface-2);
-		border-top: 1px solid rgba(255, 255, 255, 0.07);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-		padding: 32px 0;
-		overflow: hidden;
-	}
-	.tools-strip-label {
-		text-align: center;
-		font-family: var(--font-heading);
-		font-weight: 700;
-		font-size: 0.6875rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--growpha-text-muted);
-		margin-bottom: 16px;
-	}
-	.tools-scroll-wrap {
-		position: relative;
-		overflow: hidden;
-	}
-	.tools-fade {
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		width: 100px;
-		z-index: 2;
-		pointer-events: none;
-	}
-	.tools-fade-left {
-		left: 0;
-		background: linear-gradient(90deg, var(--growpha-surface-2) 0%, transparent 100%);
-	}
-	.tools-fade-right {
-		right: 0;
-		background: linear-gradient(270deg, var(--growpha-surface-2) 0%, transparent 100%);
-	}
-	.tools-scroll-track {
-		display: flex;
-		align-items: stretch;
-		width: max-content;
-		animation: tools-scroll 35s linear infinite;
-	}
-	.tools-scroll-track:hover {
-		animation-play-state: paused;
-	}
-	@keyframes tools-scroll {
-		from {
-			transform: translate(0);
-		}
-		to {
-			transform: translate(-50%);
-		}
-	}
-	.tools-logo-item {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 8px;
-		padding: 0 44px;
-		border-right: 1px solid rgba(255, 255, 255, 0.05);
-		min-width: 120px;
-		opacity: 0.55;
-		transition: opacity 0.25s;
-	}
-	.tools-logo-item:hover {
-		opacity: 1;
-	}
-	.tools-logo-icon {
-		height: 36px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.tools-logo-icon img {
-		height: 32px;
-		width: auto;
-		max-width: 110px;
-		object-fit: contain;
-		display: block;
-	}
-	.tools-logo-invert {
-		filter: grayscale(1) invert(1) brightness(1.1);
-	}
-	.tools-logo-item span {
-		font-family: var(--font-heading);
-		font-weight: 600;
-		font-size: 0.6875rem;
-		color: rgba(200, 217, 201, 0.7);
-		letter-spacing: 0.02em;
-		white-space: nowrap;
-		line-height: 1;
 	}
 
 	/* Services grid (exact match) */
@@ -1370,9 +1241,6 @@ const toolsLoop = [...tools, ...tools];
 	@media (max-width: 800px) {
 		.metric-card-bl {
 			left: 0;
-		}
-		.metric-card-tr {
-			right: 0;
 		}
 	}
 </style>
