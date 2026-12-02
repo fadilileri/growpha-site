@@ -1,0 +1,45 @@
+---
+import BlogIndex from '../../../../../layouts/BlogIndex.astro';
+import { PAGE_SIZE, PILLARS, getPostCards, pillarCounts } from '../../../../../utils/blog';
+
+export async function getStaticPaths() {
+	const all = await getPostCards();
+	return pillarCounts(all).flatMap(({ pillar, count }) => {
+		const totalPages = Math.ceil(count / PAGE_SIZE);
+		return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
+			params: { category: pillar.slug, page: String(i + 2) },
+		}));
+	});
+}
+
+const slug = Astro.params.category as string;
+const page = Number(Astro.params.page);
+const pillar = PILLARS.find((p) => p.slug === slug)!;
+const all = await getPostCards();
+const cards = all.filter((c) => c.pillar.slug === slug);
+const totalPages = Math.ceil(cards.length / PAGE_SIZE);
+const nav = [
+	{ label: 'All', href: '/blog/', count: all.length, slug: 'all' },
+	...pillarCounts(all).map(({ pillar: p, count }) => ({
+		label: p.label,
+		href: `/blog/category/${p.slug}/`,
+		count,
+		slug: p.slug,
+	})),
+];
+---
+
+<BlogIndex
+	metaTitle={`${pillar.label} Articles, Page ${page} | Growpha Blog`}
+	metaDescription={pillar.intro}
+	h1={pillar.label}
+	h1Accent="articles and guides."
+	intro={pillar.intro}
+	cards={cards.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
+	nav={nav}
+	activeSlug={slug}
+	page={page}
+	totalPages={totalPages}
+	basePath={`/blog/category/${slug}/`}
+	crumbs={[{ label: 'Blog', href: '/blog/' }, { label: pillar.label, href: `/blog/category/${slug}/` }, { label: `Page ${page}` }]}
+/>

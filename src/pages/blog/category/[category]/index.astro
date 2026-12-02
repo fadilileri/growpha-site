@@ -1,0 +1,39 @@
+---
+import BlogIndex from '../../../../layouts/BlogIndex.astro';
+import { PAGE_SIZE, PILLARS, getPostCards, pillarCounts } from '../../../../utils/blog';
+
+export async function getStaticPaths() {
+	const all = await getPostCards();
+	return pillarCounts(all).map(({ pillar }) => ({ params: { category: pillar.slug } }));
+}
+
+const slug = Astro.params.category as string;
+const pillar = PILLARS.find((p) => p.slug === slug)!;
+const all = await getPostCards();
+const cards = all.filter((c) => c.pillar.slug === slug);
+const totalPages = Math.max(1, Math.ceil(cards.length / PAGE_SIZE));
+const nav = [
+	{ label: 'All', href: '/blog/', count: all.length, slug: 'all' },
+	...pillarCounts(all).map(({ pillar: p, count }) => ({
+		label: p.label,
+		href: `/blog/category/${p.slug}/`,
+		count,
+		slug: p.slug,
+	})),
+];
+---
+
+<BlogIndex
+	metaTitle={`${pillar.label} Articles | Growpha Blog`}
+	metaDescription={pillar.intro}
+	h1={pillar.label}
+	h1Accent="articles and guides."
+	intro={pillar.intro}
+	cards={cards.slice(0, PAGE_SIZE)}
+	nav={nav}
+	activeSlug={slug}
+	page={1}
+	totalPages={totalPages}
+	basePath={`/blog/category/${slug}/`}
+	crumbs={[{ label: 'Blog', href: '/blog/' }, { label: pillar.label }]}
+/>

@@ -1,9 +1,10 @@
 ---
-title: 'The SEO Audit Checklist for Revenue Issues | Growpha'
+title: 'The SEO Audit Checklist for Revenue Issues'
+metaTitle: 'The SEO Audit Checklist for Revenue Issues | Growpha'
 description: 'Most SEO audits produce 200 issues with no prioritisation. This framework separates what is costing you rankings from what is just noise.'
 pubDate: 'Feb 18 2025'
 heroImage: '../../assets/blog-placeholder-2.jpg'
-category: 'SEO'
+category: 'Technical SEO'
 ---
 
 A 200-item audit spreadsheet is not a strategy — it is a way to make a client feel like they got their money's worth while giving their team no idea what to actually fix first. Most audit tools flag every deviation from best practice with equal weight. A missing alt tag on a footer icon and a robots.txt line blocking your entire product catalogue show up as the same severity of "issue." They are not the same problem.

@@ -8,7 +8,10 @@ const blog = defineCollection({
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
+			// Visible title (cards, H1, RSS). No brand suffix.
 			title: z.string(),
+			// Optional <title>/og:title override, e.g. 'My Post | Growpha'. Falls back to `title`.
+			metaTitle: z.string().optional(),
 			description: z.string(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),

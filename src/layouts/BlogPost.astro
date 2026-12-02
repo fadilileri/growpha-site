@@ -9,6 +9,7 @@ type Props = CollectionEntry<'blog'>['data'] & { rawBody?: string };
 
 const {
 	title,
+	metaTitle,
 	description,
 	category = 'SEO',
 	rawBody = '',
@@ -54,7 +55,7 @@ const tabs = [
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={metaTitle ?? title} description={description} />
 	</head>
 	<body>
 		<Header />

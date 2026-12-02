@@ -1,0 +1,38 @@
+---
+import BlogIndex from '../../../layouts/BlogIndex.astro';
+import { PAGE_SIZE, getPostCards, pillarCounts } from '../../../utils/blog';
+
+export async function getStaticPaths() {
+	const all = await getPostCards();
+	const totalPages = Math.ceil(all.length / PAGE_SIZE);
+	return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+
+const page = Number(Astro.params.page);
+const all = await getPostCards();
+const totalPages = Math.ceil(all.length / PAGE_SIZE);
+const nav = [
+	{ label: 'All', href: '/blog/', count: all.length, slug: 'all' },
+	...pillarCounts(all).map(({ pillar, count }) => ({
+		label: pillar.label,
+		href: `/blog/category/${pillar.slug}/`,
+		count,
+		slug: pillar.slug,
+	})),
+];
+---
+
+<BlogIndex
+	metaTitle={`SEO Blog, Page ${page} | Growpha`}
+	metaDescription="Practical technical SEO, content, and AI search visibility insights from Growpha, written for Dubai and UAE businesses."
+	h1="SEO and AI search insights"
+	h1Accent="for Dubai businesses."
+	intro="Practical guides on technical SEO, content, links and AI search visibility, written by Fadil İleri for Dubai and UAE businesses that want results they can measure."
+	cards={all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)}
+	nav={nav}
+	activeSlug="all"
+	page={page}
+	totalPages={totalPages}
+	basePath="/blog/"
+	crumbs={[{ label: 'Blog', href: '/blog/' }, { label: `Page ${page}` }]}
+/>

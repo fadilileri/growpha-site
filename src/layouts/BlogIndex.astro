@@ -1,0 +1,290 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PostCard from '../components/blog/PostCard.astro';
+import AuditBanner from '../components/service/AuditBanner.astro';
+import { organization, website } from '../utils/schema';
+import { pageHref, type PostCard as PostCardData } from '../utils/blog';
+
+interface Props {
+	metaTitle: string;
+	metaDescription: string;
+	h1: string;
+	h1Accent?: string;
+	intro: string;
+	cards: PostCardData[];
+	/** Category chips: label, href, count. */
+	nav: { label: string; href: string; count: number; slug: string }[];
+	activeSlug: string;
+	page: number;
+	totalPages: number;
+	/** '/blog/' or '/blog/category/<slug>/' */
+	basePath: string;
+	/** Breadcrumb trail after Home, last item is the current page. */
+	crumbs: { label: string; href?: string }[];
+}
+const { metaTitle, metaDescription, h1, h1Accent, intro, cards, nav, activeSlug, page, totalPages, basePath, crumbs } =
+	Astro.props;
+
+const SITE = 'https://growpha.com';
+const pageUrl = `${SITE}${pageHref(basePath, page)}`;
+const showFeatured = page === 1 && cards.length > 2;
+const [featured, ...rest] = showFeatured ? cards : [undefined, ...cards];
+const grid = showFeatured ? rest : cards;
+
+const schema = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		organization,
+		website,
+		{
+			'@type': 'CollectionPage',
+			'@id': `${pageUrl}#webpage`,
+			url: pageUrl,
+			name: metaTitle,
+			description: metaDescription,
+			inLanguage: 'en-AE',
+			isPartOf: { '@id': `${SITE}/#website` },
+			breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+			mainEntity: { '@id': `${pageUrl}#list` },
+		},
+		{
+			'@type': 'ItemList',
+			'@id': `${pageUrl}#list`,
+			itemListElement: cards.map((c, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				url: `${SITE}/blog/${c.id}/`,
+				name: c.title,
+			})),
+		},
+		{
+			'@type': 'BreadcrumbList',
+			'@id': `${pageUrl}#breadcrumb`,
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+				...crumbs.map((c, i) => ({
+					'@type': 'ListItem',
+					position: i + 2,
+					name: c.label,
+					...(i === crumbs.length - 1 ? { item: pageUrl } : { item: `${SITE}${c.href}` }),
+				})),
+			],
+		},
+	],
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={metaTitle}
+			description={metaDescription}
+			ogImage="/og/blog.jpg"
+			ogImageAlt="Growpha SEO blog"
+			schema={schema}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="bl-section">
+				<div class="gp-container">
+					<nav class="bl-crumbs" aria-label="Breadcrumb">
+						<a href="/">Home</a>
+						{
+							crumbs.map((c, i) => (
+								<>
+									<span aria-hidden="true">›</span>
+									{i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
+								</>
+							))
+						}
+					</nav>
+					<div class="section-label"><span class="status-dot"></span>Growpha Blog</div>
+					<h1 class="bl-h1">
+						{h1}
+						{h1Accent && <><br /><span class="text-gradient-orange">{h1Accent}</span></>}
+					</h1>
+					<p class="bl-intro">{intro}</p>
+
+					<nav class="bl-filters" aria-label="Blog categories">
+						{
+							nav.map((n) => (
+								<a
+									href={n.href}
+									class:list={['bl-filter', { active: n.slug === activeSlug }]}
+									aria-current={n.slug === activeSlug ? 'page' : undefined}
+								>
+									{n.label} <span>{n.count}</span>
+								</a>
+							))
+						}
+					</nav>
+
+					{featured && (
+						<div class="bl-featured">
+							<PostCard post={featured} featured priority />
+						</div>
+					)}
+
+					<div class="bl-grid">
+						{grid.map((c) => <PostCard post={c} />)}
+					</div>
+
+					{
+						totalPages > 1 && (
+							<nav class="bl-pager" aria-label="Pagination">
+								{page > 1 ? (
+									<a href={pageHref(basePath, page - 1)} rel="prev" class="bl-pager-link">← Newer</a>
+								) : (
+									<span class="bl-pager-link disabled">← Newer</span>
+								)}
+								<span class="bl-pager-info">Page {page} of {totalPages}</span>
+								{page < totalPages ? (
+									<a href={pageHref(basePath, page + 1)} rel="next" class="bl-pager-link">Older →</a>
+								) : (
+									<span class="bl-pager-link disabled">Older →</span>
+								)}
+							</nav>
+						)
+					}
+				</div>
+			</section>
+			<AuditBanner />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		width: 100%;
+		max-width: none;
+		padding: 0;
+		margin: 0;
+	}
+	.bl-section {
+		background: var(--growpha-black);
+		padding: 40px 0 72px;
+	}
+	.bl-crumbs {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-bottom: 24px;
+		font-size: 0.8125rem;
+		color: var(--growpha-text-muted);
+	}
+	.bl-crumbs a {
+		color: var(--growpha-text-muted);
+		text-decoration: none;
+	}
+	.bl-crumbs a:hover {
+		color: var(--growpha-text-secondary);
+	}
+	.bl-crumbs [aria-current='page'] {
+		color: var(--growpha-text-secondary);
+	}
+	.bl-section .section-label {
+		margin-bottom: 20px;
+	}
+	.bl-h1 {
+		font-family: var(--font-heading);
+		font-weight: 800;
+		font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+		letter-spacing: -0.03em;
+		line-height: 1.08;
+		margin: 0 0 16px;
+		color: var(--growpha-text-primary);
+		text-wrap: balance;
+	}
+	.bl-intro {
+		color: var(--growpha-text-secondary);
+		font-size: 1.0625rem;
+		line-height: 1.7;
+		max-width: 640px;
+		margin: 0 0 28px;
+	}
+	.bl-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 32px;
+	}
+	.bl-filter {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 14px;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		background: rgba(255, 255, 255, 0.03);
+		color: var(--growpha-text-secondary);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: border-color 0.2s, color 0.2s;
+	}
+	.bl-filter span {
+		color: var(--growpha-text-muted);
+		font-weight: 500;
+	}
+	.bl-filter:hover {
+		border-color: rgba(34, 197, 94, 0.4);
+		color: var(--growpha-text-primary);
+	}
+	.bl-filter.active {
+		background: rgba(34, 197, 94, 0.12);
+		border-color: rgba(34, 197, 94, 0.45);
+		color: var(--growpha-green-bright);
+	}
+	.bl-featured {
+		margin-bottom: 24px;
+	}
+	.bl-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	@media (min-width: 640px) {
+		.bl-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+		}
+	}
+	@media (min-width: 1000px) {
+		.bl-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+	.bl-pager {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-top: 40px;
+	}
+	.bl-pager-info {
+		color: var(--growpha-text-muted);
+		font-size: 0.875rem;
+	}
+	.bl-pager-link {
+		padding: 10px 18px;
+		border-radius: 10px;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		color: var(--growpha-text-primary);
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	a.bl-pager-link:hover {
+		border-color: rgba(34, 197, 94, 0.45);
+		color: var(--growpha-green-bright);
+	}
+	.bl-pager-link.disabled {
+		opacity: 0.35;
+	}
+</style>

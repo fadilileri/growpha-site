@@ -1,5 +1,6 @@
 ---
-title: 'Core Web Vitals: Why Your Score Is Misleading | Growpha'
+title: 'Core Web Vitals: Why Your Score Is Misleading'
+metaTitle: 'Core Web Vitals: Why Your Score Is Misleading | Growpha'
 description: 'Most teams optimise for the lab score, but that is not what Google measures. Here is what the field data shows, and the fixes that move CrUX.'
 pubDate: 'Mar 12 2025'
 heroImage: '../../assets/blog-placeholder-5.jpg'

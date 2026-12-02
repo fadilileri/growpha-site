@@ -1,5 +1,6 @@
 ---
-title: "XML Sitemaps Aren't Telling You the Truth | Growpha"
+title: "XML Sitemaps Aren't Telling You the Truth"
+metaTitle: "XML Sitemaps Aren't Telling You the Truth | Growpha"
 description: "Your sitemap says 10,000 URLs are submitted. Google Search Console tells a different story. Here's how to read the gap and fix indexation at scale."
 pubDate: 'Sep 1 2026'
 heroImage: '../../assets/blog-placeholder-5.jpg'
