@@ -15,8 +15,8 @@ Before anything else, confirm Google can actually reach and index the pages that
 
 - Is `robots.txt` accidentally blocking sections it shouldn't?
 - Are canonical tags pointing to the right URLs — not accidentally self-referencing a paginated or parameterised variant?
-- Is the XML sitemap accurate, and does it match what's actually indexed in Search Console?
-- Are there index bloat problems — thin, duplicate, or faceted-navigation URLs eating crawl budget that should be spent on revenue pages?
+- Is the XML sitemap accurate, and [does it match what's actually indexed in Search Console](https://growpha.com/blog/why-your-sitemap-is-lying-about-indexation/)?
+- Are there index bloat problems — thin, duplicate, or faceted-navigation URLs [eating crawl budget](https://growpha.com/blog/crawl-budget-audit/) that should be spent on revenue pages?
 
 If Google can't crawl and index your money pages correctly, nothing downstream matters yet.
 
@@ -32,6 +32,6 @@ Ask of every finding: *if this is fixed, does it move traffic, rankings, or conv
 2. **Cannibalisation** — multiple pages competing for the same primary keyword, splitting authority instead of compounding it.
 3. **Broken internal linking to commercial pages** — orphaned or weakly-linked category and product pages that Google under-crawls as a result.
 4. **Structured data errors** — schema that's present but invalid, meaning you're not eligible for the rich results you think you are.
-5. **Core Web Vitals failures on high-traffic templates** — one template fix here can move the needle across thousands of URLs at once.
+5. **[Core Web Vitals failures on high-traffic templates](https://growpha.com/blog/core-web-vitals-2025/)** — one template fix here can move the needle across thousands of URLs at once.
 
-An audit's job is not to produce the longest list. It is to produce the shortest list of things that, if fixed in order, move the metrics the business actually cares about — organic revenue, qualified traffic, and rankings on terms that convert.
+An audit's job is not to produce the longest list. It is to produce the shortest list of things that, if fixed in order, move the metrics the business actually cares about — organic revenue, qualified traffic, and rankings on terms that convert. This is the order Growpha's [fixed-price SEO audit](https://growpha.com/request-audit/) follows, and most of the fixes it finds are [technical SEO](https://growpha.com/services/technical-seo/) work.

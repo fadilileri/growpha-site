@@ -4,7 +4,7 @@ metaTitle: "How to Choose the Best SEO Agency in Dubai (2026 Guide)"
 description: "How to choose an SEO agency in Dubai: the questions Google says to ask, how to check an agency's claims yourself, and the red flags to walk away from."
 pubDate: 'Dec 2 2026'
 heroImage: '../../assets/blog/how-to-choose-seo-agency-dubai.jpg'
-category: 'Technical SEO'
+category: 'SEO'
 keywords: ['best seo agency in dubai', 'how to choose an seo agency', 'seo agency dubai']
 aiSummary:
   tldr: "The best SEO agency in Dubai is the one whose claims you can verify and whose plan fits the problems your site actually has. Most claims can be checked before the first call: case studies, badges, reviews, sample deliverables, who does the work and how AI search is measured. During an audit, give only read access, keep ownership of your accounts, and compare every proposal against the same independent list of fixes. Guaranteed rankings, a claimed special relationship with Google and secrecy about the plan are reasons to walk away."
@@ -155,7 +155,7 @@ Google's guidance names several warning signs. If you see any of them, walk away
 - **Link schemes.** Offers to submit your site to thousands of search engines, or a requirement that you link back to the agency. In Google's words: "You should never have to link to an SEO."
 - **Cold emails** saying your site "isn't listed" in search engines. Google gets these too.
 
-Pricing has its own warning signs, which I've listed in the [price red flags](https://growpha.com/blog/seo-cost-dubai/) section of the cost guide.
+Pricing has its own warning signs, which I've listed in the [price red flags](https://growpha.com/blog/seo-cost-dubai/#red-flags-when-comparing-seo-quotes) section of the cost guide.
 
 ## Agency, freelancer or consultant?
 
@@ -189,7 +189,7 @@ It depends on your market, your site's condition and how much work is needed. I'
 
 ### Can I do SEO myself instead of hiring an agency?
 
-Often, yes, at least to start. Google says a small local business can probably do much of the work itself, and its SEO starter guide is a good place to begin. Hiring help makes more sense for technical problems, competitive markets or when you don't have the time.
+Often, yes, at least to start. Google says a small local business can probably do much of the work itself, and its SEO starter guide is a good place to begin. [Hiring help makes more sense for technical problems](https://growpha.com/services/technical-seo/), competitive markets or when you don't have the time.
 
 ## The bottom line
 

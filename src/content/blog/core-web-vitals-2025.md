@@ -24,8 +24,8 @@ Lighthouse runs a single simulated session under controlled conditions. It canno
 ## What actually moves the needle
 
 1. **Pull the real data first.** Search Console's Core Web Vitals report and the CrUX dashboard tell you which URL groups are failing and by how much — start there, not in Lighthouse.
-2. **Fix TTFB before anything else.** A slow server response delays every other metric downstream. This is usually a hosting, caching, or CDN configuration issue, not a front-end one.
+2. **Fix TTFB before anything else.** A slow server response delays every other metric downstream. This is usually a [hosting, caching, or CDN configuration issue](https://growpha.com/services/web-development/), not a front-end one.
 3. **Audit third-party scripts.** Tag managers, chat widgets, and ad tech are the most common source of INP failures. Defer or lazy-load anything that is not required for the initial interaction.
 4. **Reserve space for dynamic content.** Every image, embed, and ad slot needs explicit width and height attributes before it ships.
 
-Core Web Vitals are not a vanity metric — they are a genuine ranking factor and, more importantly, a proxy for whether real users can actually use your site. Optimise for the field data, not the lab score, and the lab score tends to follow.
+Core Web Vitals are not a vanity metric — they are a genuine ranking factor and, more importantly, a proxy for whether real users can actually use your site. Optimise for the field data, not the lab score, and the lab score tends to follow. Core Web Vitals are one of the five fixes in this [SEO audit checklist](https://growpha.com/blog/seo-audit-checklist/), and part of every [technical SEO](https://growpha.com/services/technical-seo/) review.

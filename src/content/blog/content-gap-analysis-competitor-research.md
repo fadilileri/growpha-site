@@ -45,7 +45,7 @@ Two competitors ranking on page one for the same commercial keyword tells you le
 
 ## Why matching keywords is the slow way in
 
-Targeting the same head terms an established competitor already ranks for means competing against their existing backlink profile, their domain history, and whatever authority they've built on that exact topic for years. A newer or smaller site chasing the identical keyword is playing a game weighted against it from the start. Content gap analysis flips the approach: instead of asking what competitors are ranking for, it asks what their audience is searching for that they haven't written about at all.
+Targeting the same head terms an established competitor already ranks for means competing against their [existing backlink profile](https://growpha.com/services/off-page-seo/), their domain history, and whatever authority they've built on that exact topic for years. A newer or smaller site chasing the identical keyword is playing a game weighted against it from the start. Content gap analysis flips the approach: instead of asking what competitors are ranking for, it asks what their audience is searching for that they haven't written about at all.
 
 ## Running the audit properly
 
@@ -63,4 +63,4 @@ A gap worth chasing usually has three things lined up at once: real, demonstrate
 
 ## Feeding it into the calendar
 
-A content gap analysis that sits in a spreadsheet and never reaches the editorial calendar was time spent for nothing. The output of this process should become the next quarter's content calendar directly, ranked by the opportunity-versus-effort scoring rather than by whoever pitches loudest in a planning meeting, and revisited every few months, because competitors close their own gaps and new ones open as products, pricing, and customer questions change.
+A content gap analysis that sits in a spreadsheet and never reaches the editorial calendar was time spent for nothing. The output of this process should become [the next quarter's content calendar](https://growpha.com/services/content-marketing/) directly, ranked by the opportunity-versus-effort scoring rather than by whoever pitches loudest in a planning meeting, and revisited every few months, because competitors close their own gaps and new ones open as products, pricing, and customer questions change.

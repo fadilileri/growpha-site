@@ -41,7 +41,7 @@ definitions:
     definition: 'A directive telling search engines not to include a specific page in their index, even if the page can be crawled.'
 ---
 
-A sitemap listing 10,000 submitted URLs looks like proof that a site is in good shape. Open Google Search Console's Pages report next to it and the number staring back is often half that, sometimes less. That gap is not a glitch in the reporting. It is where most indexation problems on large sites take root.
+A sitemap listing 10,000 submitted URLs looks like proof that a site is in good shape. Open Google Search Console's Pages report next to it and the number staring back is often half that, sometimes less. That gap is not a glitch in the reporting. It is where [most indexation problems on large sites](https://growpha.com/services/technical-seo/) take root.
 
 ## Submitted is not the same claim as indexed
 
@@ -53,7 +53,7 @@ The sitemap itself can be technically valid, correct XML syntax, no broken links
 
 Low-value pages inflate the count without adding anything Google wants to rank. Thin category pages, auto-generated location pages, or old blog posts with a paragraph of content sit in the sitemap next to pages that deserve to rank, and Google reads the whole file as a mixed signal rather than a curated list.
 
-Crawl budget waste compounds the problem on sites large enough that Google cannot crawl everything on every visit. If the sitemap is packed with URLs that rarely change or never mattered, Googlebot spends requests confirming pages nobody needed re-crawled, leaving less attention for the pages that genuinely update on a regular basis.
+[Crawl budget waste compounds the problem](https://growpha.com/blog/crawl-budget-audit/) on sites large enough that Google cannot crawl everything on every visit. If the sitemap is packed with URLs that rarely change or never mattered, Googlebot spends requests confirming pages nobody needed re-crawled, leaving less attention for the pages that genuinely update on a regular basis.
 
 Duplicate and thin content dilutes the sitemap's signal directly. Filtered URL variants, near-identical location pages, or paginated series that all point at the same core content tell Google the file is closer to a full site export than an index-worthy list. Google responds by trusting the whole file less, not just skipping the individual bad URLs.
 
@@ -76,7 +76,7 @@ This segment-level view is what separates "our indexation rate looks fine" from 
 
 A sitemap containing only canonical, indexable, genuinely wanted URLs recovers trust with Google faster than one that keeps growing. That means dropping parameterised and filtered variants, removing anything already carrying a noindex tag (listing a noindexed URL in the sitemap sends a contradictory signal), and cutting pages so thin they were never going to earn a place in the index regardless of technical health. Past a few thousand URLs, splitting the sitemap by section makes this an easier ongoing check, since a drop in one segment's indexed rate becomes visible without wading through the entire file.
 
-None of this replaces content quality work. A pruned sitemap does not make a thin page rank on its own. What it does is stop diluting the signal Google reads from every other URL sitting next to it, which is often the difference between a page getting a fair crawl and getting ignored by default.
+None of this replaces [content quality work](https://growpha.com/services/content-marketing/). A pruned sitemap does not make a thin page rank on its own. What it does is stop diluting the signal Google reads from every other URL sitting next to it, which is often the difference between a page getting a fair crawl and getting ignored by default.
 
 ## Where this connects to crawl budget
 

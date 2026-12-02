@@ -59,7 +59,7 @@ A crawl budget audit starts with server log files, not Search Console — log fi
 - **Session IDs or tracking parameters** in URLs creating infinite near-duplicate variations
 - **Soft 404s** — pages returning a 200 status but showing "no results" or empty content, which Google keeps recrawling hoping something changes
 
-On one recent audit, a faceted navigation bug on an e-commerce site was generating over 4,200 duplicate indexed URLs from filter combinations no user would ever intentionally construct — and log file analysis showed Googlebot spending more requests on those combinations than on the site's actual product pages.
+On one recent audit, a [faceted navigation bug on an e-commerce site](https://growpha.com/blog/shopify-seo-2025/) was generating over 4,200 duplicate indexed URLs from filter combinations no user would ever intentionally construct — and [log file analysis](https://growpha.com/services/technical-seo/) showed Googlebot spending more requests on those combinations than on the site's actual product pages.
 
 ## Running the audit
 
@@ -67,10 +67,10 @@ On one recent audit, a faceted navigation bug on an e-commerce site was generati
 2. **Segment by URL pattern** to see where crawl requests concentrate, and cross-reference against which URL patterns actually drive organic traffic or revenue.
 3. **Compare crawl frequency to page value.** Pages that matter should be crawled often. Pages generating no value should barely be crawled at all — if the ratio is inverted, that's the waste.
 4. **Check response codes at scale.** A high proportion of redirects, errors, or soft 404s in the crawled set is a direct signal of wasted requests.
-5. **Cross-reference against the XML sitemap and indexed page count** in Search Console to see how much of what's being crawled should even be eligible for indexing.
+5. **Cross-reference against the [XML sitemap and indexed page count](https://growpha.com/blog/why-your-sitemap-is-lying-about-indexation/)** in Search Console to see how much of what's being crawled should even be eligible for indexing.
 
 ## Fixing it
 
 Once the waste is located, the fix is usually a combination of `robots.txt` disallow rules for genuinely low-value parameter combinations, canonical consolidation for near-duplicates, cleaning up redirect chains to single-hop, and noindexing thin or soft-404 pages rather than leaving them live. None of this is exotic — the value is entirely in finding where the budget is actually leaking before spending time on anything else.
 
-Sites that fix crawl budget waste typically see faster indexation of new content and fresher recrawls of updated pages within weeks — not because Google suddenly cares more about the site, but because the requests it was already making are finally being spent on pages worth crawling.
+Sites that fix crawl budget waste typically see faster indexation of new content and fresher recrawls of updated pages within weeks — not because Google suddenly cares more about the site, but because the requests it was already making are finally being spent on pages worth crawling. If new pages are taking weeks to get indexed, a [fixed-price SEO audit](https://growpha.com/request-audit/) checks crawl budget waste alongside indexing gaps and Core Web Vitals.

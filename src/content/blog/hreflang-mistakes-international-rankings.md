@@ -53,7 +53,7 @@ Hreflang uses a specific code format: a language code, optionally paired with a 
 
 ## Hreflang pointing at redirected or non-canonical URLs
 
-If a hreflang annotation points at a URL that redirects, or at a URL that isn't the canonical version of that page, Google treats the whole annotation as unreliable. This happens often after a site migration or a URL restructure: the hreflang tags get carried over from the old implementation and nobody checks whether the destinations still resolve directly. A hreflang cluster with even one redirecting link in it can lose credibility for the entire set, not just the broken entry.
+If a hreflang annotation points at a URL that redirects, or at a URL that isn't [the canonical version of that page](https://growpha.com/services/technical-seo/), Google treats the whole annotation as unreliable. This happens often after a site migration or a URL restructure: the hreflang tags get carried over from the old implementation and nobody checks whether the destinations still resolve directly. A hreflang cluster with even one redirecting link in it can lose credibility for the entire set, not just the broken entry.
 
 ## What happens when these break
 
@@ -65,4 +65,4 @@ Search Console used to have a dedicated International Targeting report that surf
 
 ## The rule worth checking first
 
-Of the three mistakes here, the missing return tag causes the most damage relative to how easy it is to introduce. A single new regional page launched without updating the rest of the cluster can quietly undo hreflang across a site that had it working correctly for years. Any hreflang audit should start there before touching codes or canonical alignment, because fixing return tags alone resolves a large share of hreflang problems on sites that have been expanding into new markets over time.
+Of the three mistakes here, the missing return tag causes the most damage relative to how easy it is to introduce. A single new regional page launched without updating the rest of the cluster can quietly undo hreflang across a site that had it working correctly for years. Any hreflang audit should start there before touching codes or canonical alignment, because fixing return tags alone resolves a large share of hreflang problems on sites that have been [expanding into new markets](https://growpha.com/services/international-seo/) over time. Hreflang errors that point at redirecting URLs often show up alongside [sitemaps listing URLs Google won't index](https://growpha.com/blog/why-your-sitemap-is-lying-about-indexation/).

@@ -11,7 +11,7 @@ Shopify is a strong e-commerce platform, but its defaults were not built with te
 
 ## Duplicate content from collection and filter URLs
 
-Shopify generates a URL for every combination of collection, tag, and filter — `?sort_by=`, `?variant=`, filter parameters stacked on top of each other. Left unmanaged, this creates thousands of near-duplicate URLs competing against your actual collection pages for the same rankings, while quietly burning crawl budget on pages that will never rank for anything.
+Shopify generates a URL for every combination of collection, tag, and filter — `?sort_by=`, `?variant=`, filter parameters stacked on top of each other. Left unmanaged, this creates thousands of near-duplicate URLs competing against your actual collection pages for the same rankings, while [quietly burning crawl budget](https://growpha.com/blog/crawl-budget-audit/) on pages that will never rank for anything.
 
 **Fix:** canonical tags pointing filtered/sorted variants back to the clean collection URL, and `noindex` on parameter combinations that add no unique value.
 
@@ -31,12 +31,12 @@ Every colour, size, and variant combination can generate its own indexable URL d
 
 Auto-generated or copy-pasted collection descriptions across dozens of category pages read as duplicate content to Google, even when a human would parse them as "similar but fine."
 
-**Fix:** unique, keyword-considered copy on every collection page that actually receives search traffic — not all 80 of them at once, start with the ones with commercial intent.
+**Fix:** [unique, keyword-considered copy](https://growpha.com/services/on-page-seo/) on every collection page that actually receives search traffic — not all 80 of them at once, start with the ones with commercial intent.
 
 ## App bloat slowing Core Web Vitals
 
-Shopify's app ecosystem is the single biggest lever store owners pull without measuring the cost. Every review widget, upsell app, and tracking pixel adds render-blocking JavaScript. Stacked across a dozen apps, this is usually the real reason a Shopify store fails Core Web Vitals — not the theme itself.
+Shopify's app ecosystem is the single biggest lever store owners pull without measuring the cost. Every review widget, upsell app, and tracking pixel adds render-blocking JavaScript. Stacked across a dozen apps, this is usually the real reason a Shopify store [fails Core Web Vitals](https://growpha.com/blog/core-web-vitals-2025/) — not the theme itself.
 
 **Fix:** audit every installed app's actual performance cost, remove anything not driving measurable revenue, and defer-load what remains.
 
-None of this requires a replatform. It requires treating Shopify's defaults as a starting point to correct, not a finished technical foundation.
+None of this requires a replatform. It requires [treating Shopify's defaults as a starting point to correct](https://growpha.com/services/shopify-development/), not a finished technical foundation.
