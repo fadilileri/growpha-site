@@ -9,6 +9,8 @@ import ProcessSteps from '../../components/service/ProcessSteps.astro';
 import FaqAccordion from '../../components/service/FaqAccordion.astro';
 import ClosingCta from '../../components/service/ClosingCta.astro';
 import AuditBanner from '../../components/service/AuditBanner.astro';
+import ServiceReading from '../../components/service/ServiceReading.astro';
+import RelatedServices from '../../components/service/RelatedServices.astro';
 
 const notList = [
 	'A blog with no search strategy',
@@ -44,6 +46,13 @@ const processSteps = [
 	{ title: 'Production & QA', desc: 'Content produced to brief, reviewed for accuracy, and optimised before publication.' },
 	{ title: 'Distribution & Amplification', desc: 'Getting content in front of the right audiences through the right channels.' },
 	{ title: 'Performance Review & Iteration', desc: 'Tracking what works and updating the strategy based on real performance data.' },
+];
+
+const related = [
+	{ label: 'On-Page SEO', href: '/services/on-page-seo/' },
+	{ label: 'Off-Page SEO', href: '/services/off-page-seo/' },
+	{ label: 'YouTube SEO', href: '/services/youtube-seo/' },
+	{ label: 'AI / LLM SEO', href: '/services/ai-llm-seo/' },
 ];
 
 const faqs = [
@@ -129,6 +138,8 @@ const faqs = [
 				ctaLabel="Get in Touch"
 			/>
 			<AuditBanner />
+			<ServiceReading service="content-marketing" />
+			<RelatedServices items={related} />
 		</main>
 		<Footer />
 	</body>

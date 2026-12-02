@@ -11,6 +11,7 @@ import AuditBanner from '../../components/service/AuditBanner.astro';
 import ProcessSteps from '../../components/service/ProcessSteps.astro';
 import Conducted from '../../components/service/Conducted.astro';
 import RelatedServices from '../../components/service/RelatedServices.astro';
+import ServiceReading from '../../components/service/ServiceReading.astro';
 import { areaServed, organization, person, website } from '../../utils/schema';
 
 // Latest user figures each company has stated publicly (checked 2 November 2026).
@@ -420,6 +421,7 @@ const schema = {
 				ctaHref="/contact/"
 			/>
 			<AuditBanner />
+			<ServiceReading service="ai-llm-seo" />
 			<RelatedServices items={related} />
 		</main>
 		<Footer />

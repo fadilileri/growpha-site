@@ -1,0 +1,48 @@
+---
+import PostCard from './PostCard.astro';
+import { getPostCards, relatedPosts } from '../../utils/blog';
+
+interface Props {
+	currentId: string;
+	category?: string;
+}
+const { currentId, category } = Astro.props;
+const posts = relatedPosts(await getPostCards(), { id: currentId, category }, 3);
+---
+
+{
+	posts.length > 0 && (
+		<section class="related-posts" aria-labelledby="related-posts-title">
+			<h2 id="related-posts-title" class="related-posts-title">Related reading</h2>
+			<div class="related-posts-grid">
+				{posts.map((post) => (
+					<PostCard post={post} />
+				))}
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.related-posts {
+		margin-top: 48px;
+	}
+	.related-posts-title {
+		margin: 0 0 20px;
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.5rem;
+		letter-spacing: -0.01em;
+		color: var(--growpha-text-primary);
+	}
+	.related-posts-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+	@media (min-width: 640px) {
+		.related-posts-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

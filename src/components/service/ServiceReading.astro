@@ -1,0 +1,96 @@
+---
+import { getPostCards, postsForService } from '../../utils/blog';
+
+interface Props {
+	/** Service page slug, e.g. 'technical-seo'. */
+	service: string;
+}
+const { service } = Astro.props;
+const posts = postsForService(await getPostCards(), service, 4);
+---
+
+{
+	posts.length > 0 && (
+		<section class="reading-section">
+			<div class="gp-container">
+				<h3 class="reading-title">Related reading</h3>
+				<ul class="reading-list">
+					{posts.map((post) => (
+						<li class="reading-item">
+							<a href={`/blog/${post.id}/`} class="reading-link">
+								{post.title}
+							</a>
+							<p class="reading-desc">{post.description}</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.reading-section {
+		background: var(--growpha-surface-3);
+		border-top: 1px solid rgba(255, 255, 255, 0.05);
+		padding: 40px 0 8px;
+	}
+	.reading-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1rem;
+		color: var(--growpha-text-muted);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		margin: 0 0 20px;
+	}
+	.reading-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+	@media (min-width: 720px) {
+		.reading-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.reading-item {
+		position: relative;
+		padding: 16px 18px;
+		background: var(--growpha-surface-2);
+		border: 1px solid rgba(255, 255, 255, 0.07);
+		border-radius: 12px;
+		transition: border-color 0.2s;
+	}
+	.reading-item:hover,
+	.reading-item:focus-within {
+		border-color: rgba(34, 197, 94, 0.35);
+	}
+	.reading-link {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1rem;
+		line-height: 1.3;
+		color: var(--growpha-text-primary);
+		text-decoration: none;
+	}
+	/* One click target per card. */
+	.reading-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.reading-desc {
+		margin: 8px 0 0;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--growpha-text-secondary);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+</style>

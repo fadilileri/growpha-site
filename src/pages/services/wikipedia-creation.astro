@@ -9,6 +9,8 @@ import ProcessSteps from '../../components/service/ProcessSteps.astro';
 import FaqAccordion from '../../components/service/FaqAccordion.astro';
 import ClosingCta from '../../components/service/ClosingCta.astro';
 import AuditBanner from '../../components/service/AuditBanner.astro';
+import ServiceReading from '../../components/service/ServiceReading.astro';
+import RelatedServices from '../../components/service/RelatedServices.astro';
 
 const requirements = [
 	'Genuine notability with verifiable sources',
@@ -36,6 +38,12 @@ const processSteps = [
 	{ title: 'Source Research & Verification', desc: 'Identifying reliable, independent secondary sources from credible publications, press, and industry references.' },
 	{ title: 'Article Drafting', desc: "Writing a neutral, encyclopaedic article that meets Wikipedia's tone, structure, and citation requirements." },
 	{ title: 'Submission & Monitoring', desc: 'Submitting through the appropriate Wikipedia process and monitoring for editorial feedback or revisions.' },
+];
+
+const related = [
+	{ label: 'Off-Page SEO', href: '/services/off-page-seo/' },
+	{ label: 'AI / LLM SEO', href: '/services/ai-llm-seo/' },
+	{ label: 'Content Marketing', href: '/services/content-marketing/' },
 ];
 
 const faqs = [
@@ -132,6 +140,8 @@ const faqs = [
 				ctaLabel="Request a Notability Assessment"
 			/>
 			<AuditBanner />
+			<ServiceReading service="wikipedia-creation" />
+			<RelatedServices items={related} />
 		</main>
 		<Footer />
 	</body>

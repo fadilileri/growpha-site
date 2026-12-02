@@ -7,6 +7,8 @@ import ToolsMarquee from '../../components/service/ToolsMarquee.astro';
 import FaqAccordion from '../../components/service/FaqAccordion.astro';
 import ClosingCta from '../../components/service/ClosingCta.astro';
 import AuditBanner from '../../components/service/AuditBanner.astro';
+import ServiceReading from '../../components/service/ServiceReading.astro';
+import RelatedServices from '../../components/service/RelatedServices.astro';
 
 const tools = [
 	{ title: 'n8n', src: 'https://cdn.simpleicons.org/n8n/ffffff' },
@@ -55,6 +57,12 @@ const automationTypes = [
 		desc: 'Connecting your existing tools — CMS, CRM, analytics, and project management — into automated workflows that remove manual handoffs.',
 		bullets: ['CMS integrations', 'CRM data flows', 'Project management automation'],
 	},
+];
+
+const related = [
+	{ label: 'AI / LLM SEO', href: '/services/ai-llm-seo/' },
+	{ label: 'SEO', href: '/services/seo/' },
+	{ label: 'Content Marketing', href: '/services/content-marketing/' },
 ];
 
 const faqs = [
@@ -154,6 +162,8 @@ const faqs = [
 				ctaLabel="Map Your Automation Opportunities"
 			/>
 			<AuditBanner />
+			<ServiceReading service="ai-automations" />
+			<RelatedServices items={related} />
 		</main>
 		<Footer />
 	</body>

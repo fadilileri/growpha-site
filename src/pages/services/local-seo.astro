@@ -10,6 +10,7 @@ import Deliverables from '../../components/service/Deliverables.astro';
 import FaqAccordion from '../../components/service/FaqAccordion.astro';
 import AuditBanner from '../../components/service/AuditBanner.astro';
 import RelatedServices from '../../components/service/RelatedServices.astro';
+import ServiceReading from '../../components/service/ServiceReading.astro';
 
 const tools = [
 	{ title: 'SEMrush', src: 'https://cdn.simpleicons.org/semrush/ffffff' },
@@ -107,6 +108,7 @@ const related = [
 			<Deliverables label="Deliverables & Outcomes" title="What you get from working with Growpha." intro="Clear outputs, documented processes, and measurable results — not activity reports that obscure whether anything is actually working." items={deliverables} ctaLabel="Discuss Your Project" />
 			<FaqAccordion items={faqs} />
 			<AuditBanner />
+			<ServiceReading service="local-seo" />
 			<RelatedServices items={related} />
 		</main>
 		<Footer />

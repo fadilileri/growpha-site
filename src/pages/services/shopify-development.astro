@@ -10,6 +10,7 @@ import Deliverables from '../../components/service/Deliverables.astro';
 import FaqAccordion from '../../components/service/FaqAccordion.astro';
 import AuditBanner from '../../components/service/AuditBanner.astro';
 import RelatedServices from '../../components/service/RelatedServices.astro';
+import ServiceReading from '../../components/service/ServiceReading.astro';
 
 const tools = [
 	{ title: 'Shopify', src: 'https://cdn.simpleicons.org/shopify/ffffff' },
@@ -124,6 +125,7 @@ const related = [
 
 			<FaqAccordion items={faqs} />
 			<AuditBanner />
+			<ServiceReading service="shopify-development" />
 			<RelatedServices items={related} />
 		</main>
 		<Footer />

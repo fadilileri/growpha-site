@@ -77,6 +77,7 @@ export interface PostCard {
 	description: string;
 	pubDate: Date;
 	heroImage?: ImageMetadata;
+	category?: string;
 	pillar: Pillar;
 	minutes: number;
 }
@@ -90,6 +91,7 @@ export async function getPostCards(): Promise<PostCard[]> {
 			description: post.data.description,
 			pubDate: post.data.pubDate,
 			heroImage: post.data.heroImage,
+			category: post.data.category,
 			pillar: pillarFor(post.data.category),
 			minutes: Math.max(1, computeMetrics(post.body ?? '').readingTimeMinutes),
 		}))
@@ -106,4 +108,74 @@ export function pillarCounts(cards: PostCard[]) {
 
 export function pageHref(basePath: string, page: number) {
 	return page <= 1 ? basePath : `${basePath}page/${page}/`;
+}
+
+/**
+ * Related reading for a post: same `category` first (newest first), then the same pillar,
+ * then the newest posts. The current post is always excluded.
+ */
+export function relatedPosts(all: PostCard[], current: { id: string; category?: string }, limit = 3): PostCard[] {
+	const currentPillar = pillarFor(current.category).slug;
+	const others = all.filter((c) => c.id !== current.id); // `all` is already newest first
+	const picked: PostCard[] = [];
+	const add = (list: PostCard[]) => {
+		for (const c of list) {
+			if (picked.length >= limit) return;
+			if (!picked.includes(c)) picked.push(c);
+		}
+	};
+	add(others.filter((c) => current.category && c.category === current.category));
+	add(others.filter((c) => c.pillar.slug === currentPillar));
+	add(others);
+	return picked;
+}
+
+/** Blog `category` value -> service page slug (src/pages/services/<slug>.astro). */
+export const CATEGORY_SERVICE: Record<string, string> = {
+	'Technical SEO': 'technical-seo',
+	SEO: 'seo',
+	'On-Page SEO': 'on-page-seo',
+	'Content Marketing': 'content-marketing',
+	'Off-Page SEO': 'off-page-seo',
+	'Wikipedia Creation': 'wikipedia-creation',
+	'Local SEO': 'local-seo',
+	'International SEO': 'international-seo',
+	'AI/LLM SEO': 'ai-llm-seo',
+	'AI Automations': 'ai-automations',
+	'YouTube SEO': 'youtube-seo',
+	'Web Development': 'web-development',
+};
+
+/** Hand-picked posts for a service page, added after the posts that match by category. */
+export const SERVICE_EXTRA_POSTS: Record<string, string[]> = {
+	seo: ['seo-cost-dubai', 'how-to-choose-seo-agency-dubai', 'seo-audit-checklist'],
+	'technical-seo': [
+		'crawl-budget-audit',
+		'why-your-sitemap-is-lying-about-indexation',
+		'core-web-vitals-2025',
+		'seo-audit-checklist',
+	],
+	'on-page-seo': ['title-tag-optimization-ctr-2026', 'content-gap-analysis-competitor-research'],
+	'content-marketing': ['content-gap-analysis-competitor-research', 'title-tag-optimization-ctr-2026'],
+	'off-page-seo': ['digital-pr-for-b2b-without-consumer-story', 'wikipedia-notability-guidelines-what-qualifies'],
+	'wikipedia-creation': ['wikipedia-notability-guidelines-what-qualifies', 'digital-pr-for-b2b-without-consumer-story'],
+	'local-seo': ['google-business-profile-dubai-free-zone', 'seo-cost-dubai'],
+	'international-seo': ['hreflang-mistakes-international-rankings', 'why-your-sitemap-is-lying-about-indexation'],
+	'ai-llm-seo': ['ai-overviews-changing-ctr-data', 'how-to-choose-seo-agency-dubai'],
+	'ai-automations': ['automating-seo-reporting-n8n-workflow', 'ai-overviews-changing-ctr-data'],
+	'youtube-seo': ['youtube-search-vs-google-search-strategy', 'title-tag-optimization-ctr-2026'],
+	'shopify-development': ['shopify-seo-2025', 'core-web-vitals-2025'],
+	'web-development': ['core-web-vitals-2025', 'shopify-seo-2025'],
+	'wordpress-development': ['core-web-vitals-2025', 'crawl-budget-audit'],
+};
+
+/** Up to `limit` posts for a service page: category matches (newest first), then the manual extras. */
+export function postsForService(all: PostCard[], service: string, limit = 4): PostCard[] {
+	const picked: PostCard[] = [];
+	const add = (c?: PostCard) => {
+		if (c && picked.length < limit && !picked.includes(c)) picked.push(c);
+	};
+	all.filter((c) => c.category && CATEGORY_SERVICE[c.category] === service).forEach(add);
+	(SERVICE_EXTRA_POSTS[service] ?? []).forEach((id) => add(all.find((c) => c.id === id)));
+	return picked;
 }

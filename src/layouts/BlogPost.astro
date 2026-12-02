@@ -6,6 +6,8 @@ import Header from '../components/Header.astro';
 import { computeMetrics } from '../utils/readingMetrics';
 import { extractFaq } from '../utils/blogFaq';
 import AuthorBox from '../components/blog/AuthorBox.astro';
+import RelatedPosts from '../components/blog/RelatedPosts.astro';
+import { pillarFor } from '../utils/blog';
 import { SITE_URL, ORG_ID, PERSON_ID, WEBSITE_ID, organization, person, website } from '../utils/schema';
 
 type Props = CollectionEntry<'blog'>['data'] & { rawBody?: string; postSlug?: string };
@@ -37,6 +39,10 @@ const publishedIso = isoDateTime(pubDate);
 const modifiedIso = isoDateTime(updatedDate ?? pubDate);
 
 const faqItems = postSlug ? extractFaq(rawBody) : [];
+
+// Breadcrumb: Home > Blog > pillar (category page) > article.
+const pillar = pillarFor(category);
+const pillarUrl = `${SITE_URL}/blog/category/${pillar.slug}/`;
 
 // BlogPosting + BreadcrumbList (+ FAQPage when the post has a FAQ section) for real blog posts only (this layout is also used by /services/).
 const postUrl = postSlug ? `${SITE_URL}/blog/${postSlug}/` : undefined;
@@ -77,7 +83,8 @@ const postSchema = postUrl
 					itemListElement: [
 						{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
 						{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog/` },
-						{ '@type': 'ListItem', position: 3, name: title, item: postUrl },
+						{ '@type': 'ListItem', position: 3, name: pillar.label, item: pillarUrl },
+						{ '@type': 'ListItem', position: 4, name: title, item: postUrl },
 					],
 				},
 				...(faqItems.length
@@ -154,6 +161,12 @@ const tabs = [
 					<span set:html={icons.chevronRight} />
 					<a href="/blog/">Blog</a>
 					<span set:html={icons.chevronRight} />
+					{postSlug && (
+						<>
+							<a href={`/blog/category/${pillar.slug}/`}>{pillar.label}</a>
+							<span set:html={icons.chevronRight} />
+						</>
+					)}
 					<span>Article</span>
 				</nav>
 
@@ -315,6 +328,7 @@ const tabs = [
 					</div>
 
 					{postSlug && <AuthorBox />}
+					{postSlug && <RelatedPosts currentId={postSlug} category={category} />}
 				</div>
 
 				<aside class="detail-sidebar">
@@ -344,10 +358,11 @@ const tabs = [
 
 					<div class="growpha-card sidebar-card work-with-card">
 						<div class="sidebar-card-title">Work with Growpha</div>
-						<p class="work-with-desc">SEO infrastructure, AI automations, and content systems built for measurable growth.</p>
-						<a href="/contact/" class="ghero-btn-primary work-with-btn">
-							Get in Touch <span set:html={icons.arrowRight} />
+						<p class="work-with-desc">A fixed-price SEO audit with a prioritised fix list you can take to any team.</p>
+						<a href="/request-audit/" class="ghero-btn-primary work-with-btn">
+							Request an SEO Audit <span set:html={icons.arrowRight} />
 						</a>
+						<p class="work-with-alt"><a href="/contact/">or get in touch</a></p>
 					</div>
 				</aside>
 			</div>
@@ -1017,5 +1032,18 @@ const tabs = [
 	.work-with-btn {
 		width: 100%;
 		justify-content: center;
+	}
+	.work-with-alt {
+		margin: 12px 0 0;
+		text-align: center;
+		font-size: 0.8125rem;
+	}
+	.work-with-alt a {
+		color: var(--growpha-text-secondary);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.work-with-alt a:hover {
+		color: var(--growpha-text-primary);
 	}
 </style>
