@@ -91,10 +91,13 @@ const processSteps = [
 	},
 ];
 
+// Only entries with `published: true` render. The others are placeholders for layout reference:
+// placeholders — never publish; replace with real, permissioned testimonials.
 const testimonials = [
 	{
 		quote:
 			'Our Shopify store was technically sound but invisible. Growpha rebuilt the information architecture, fixed the canonical mess left by our previous theme, and rewrote the collection page structure. We went from page four to position three for our primary category term.',
+		published: false,
 		name: 'Tom Hargreaves',
 		role: 'Founder, Hargreaves Outdoor',
 		initials: 'TH',
@@ -104,6 +107,7 @@ const testimonials = [
 	{
 		quote:
 			"I was sceptical about a technical SEO retainer — we'd been burned before. What changed my mind was the first month's report. It showed exactly what was done, what moved, and what was next. No fluff. Six months in, our non-brand organic revenue has doubled.",
+		published: false,
 		name: 'Priya Menon',
 		role: 'Growth Lead, Stackly SaaS',
 		initials: 'PM',
@@ -113,6 +117,7 @@ const testimonials = [
 	{
 		quote:
 			"The audit was the most thorough document I've received in ten years of working with agencies. It didn't just list problems — it ranked them by revenue impact and gave us a clear implementation sequence. We fixed the top five issues and saw ranking improvements within six weeks.",
+		published: false,
 		name: 'Sarah Al-Rashid',
 		role: 'Marketing Director, Vantage Legal',
 		initials: 'SA',
@@ -122,6 +127,7 @@ const testimonials = [
 	{
 		quote:
 			'We had traffic, but very little visibility where it mattered. Growpha rebuilt our SEO foundation, fixed critical technical issues, and created a scalable content strategy. Within months, we saw significant growth in qualified organic traffic and a measurable increase in revenue from search.',
+		published: true,
 		name: 'Ahmet Yüce',
 		role: '',
 		initials: 'AY',
@@ -131,6 +137,7 @@ const testimonials = [
 	{
 		quote:
 			'We needed a Shopify rebuild that was actually built for search, not just for aesthetics. Growpha delivered a site that loads in under two seconds, passes Core Web Vitals, and has a clean URL structure our team can manage. Our organic sessions are up 41% year-on-year.',
+		published: false,
 		name: 'Nadia Okonkwo',
 		role: 'COO, Crestline Supplements',
 		initials: 'NO',
@@ -140,6 +147,7 @@ const testimonials = [
 	{
 		quote:
 			"We had crawl budget issues that three previous agencies told us were 'fine'. Growpha found the root cause within the first week — 4,200 duplicate URLs being indexed from a faceted navigation bug. Organic traffic is up 68% in four months.",
+		published: false,
 		name: 'James Whitfield',
 		role: 'Head of E-commerce, Meridian Retail Group',
 		initials: 'JW',
@@ -147,6 +155,9 @@ const testimonials = [
 		color: '#22c55e',
 	},
 ];
+const publishedTestimonials = testimonials.filter((t) => t.published);
+// One real quote renders as a single card; the carousel returns once there are two or more.
+const isCarousel = publishedTestimonials.length > 1;
 
 const whyPoints = [
 	{
@@ -346,61 +357,63 @@ const industryTags = [
 				</div>
 			</section>
 
-			<section class="testimonials-section">
-				<div class="testimonials-container">
-					<div class="testimonials-heading">
-						<span>Client Results</span>
-						<span class="testimonials-divider"></span>
-					</div>
-					<div class="testimonial-viewport">
-						{
-							testimonials.map((t, i) => (
-								<div class="testimonial-slide" data-index={i} style={i === 0 ? '' : 'display:none'}>
-									<span class="quote-mark" style={`color:${t.color}`} aria-hidden="true">
-										&quot;
-									</span>
-									<blockquote style={`border-left-color:${t.color}`}>
-										<p>&quot;{t.quote}&quot;</p>
-										<footer>
-											<div
-												class="t-avatar"
-												style={`background:${t.color}18;border-color:${t.color}40;color:${t.color}`}
-											>
-												{t.initials}
-											</div>
-											<div class="t-identity">
-												<div class="t-name">{t.name}</div>
-												{t.role && <div class="t-role">{t.role}</div>}
-											</div>
-											<div class="t-tag" style={`background:${t.color}12;border-color:${t.color}30;color:${t.color}`}>
-												{t.tag}
-											</div>
-										</footer>
-									</blockquote>
+			{
+				publishedTestimonials.length > 0 && (
+					<section class:list={['testimonials-section', { 'testimonials-single': !isCarousel }]}>
+						<div class="testimonials-container">
+							<div class="testimonials-heading">
+								<span>Client Results</span>
+								<span class="testimonials-divider" />
+							</div>
+							<div class:list={['testimonial-viewport', { 'testimonial-viewport-single': !isCarousel }]}>
+								{publishedTestimonials.map((t, i) => (
+									<div class="testimonial-slide" data-index={i} style={isCarousel && i > 0 ? 'display:none' : ''}>
+										<span class="quote-mark" style={`color:${t.color}`} aria-hidden="true">
+											&quot;
+										</span>
+										<blockquote style={`border-left-color:${t.color}`}>
+											<p>&quot;{t.quote}&quot;</p>
+											<footer>
+												<div
+													class="t-avatar"
+													style={`background:${t.color}18;border-color:${t.color}40;color:${t.color}`}
+												>
+													{t.initials}
+												</div>
+												<div class="t-identity">
+													<div class="t-name">{t.name}</div>
+													{t.role && <div class="t-role">{t.role}</div>}
+												</div>
+												<div class="t-tag" style={`background:${t.color}12;border-color:${t.color}30;color:${t.color}`}>
+													{t.tag}
+												</div>
+											</footer>
+										</blockquote>
+									</div>
+								))}
+							</div>
+							{isCarousel && (
+								<div class="testimonial-nav">
+									<div class="testimonial-arrows">
+										<button aria-label="Previous testimonial" data-t-prev>←</button>
+										<button aria-label="Next testimonial" data-t-next>→</button>
+									</div>
+									<div class="testimonial-dots">
+										{publishedTestimonials.map((t, i) => (
+											<button
+												aria-label={`Go to testimonial ${i + 1}`}
+												data-t-dot={i}
+												class:list={['t-dot', { active: i === 0 }]}
+												style={i === 0 ? `background:${t.color}` : ''}
+											/>
+										))}
+									</div>
 								</div>
-							))
-						}
-					</div>
-					<div class="testimonial-nav">
-						<div class="testimonial-arrows">
-							<button aria-label="Previous testimonial" data-t-prev>←</button>
-							<button aria-label="Next testimonial" data-t-next>→</button>
+							)}
 						</div>
-						<div class="testimonial-dots">
-							{
-								testimonials.map((t, i) => (
-									<button
-										aria-label={`Go to testimonial ${i + 1}`}
-										data-t-dot={i}
-										class:list={['t-dot', { active: i === 0 }]}
-										style={i === 0 ? `background:${t.color}` : ''}
-									/>
-								))
-							}
-						</div>
-					</div>
-				</div>
-			</section>
+					</section>
+				)
+			}
 
 			<section class="process-section">
 				<div class="gp-container">
@@ -471,35 +484,36 @@ const industryTags = [
 	);
 	counters.forEach((el) => observer.observe(el));
 
+	// The carousel only exists when two or more testimonials are published.
 	const slides = Array.from(document.querySelectorAll<HTMLElement>('.testimonial-slide'));
-	const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-t-dot]'));
-	const slideColors = slides.map((s) => s.querySelector<HTMLElement>('.quote-mark')?.style.color || '');
-	let current = 0;
-	let timer: ReturnType<typeof setInterval> | undefined;
-
-	function showSlide(index: number) {
-		current = (index + slides.length) % slides.length;
-		slides.forEach((s, i) => {
-			s.style.display = i === current ? '' : 'none';
-		});
-		dots.forEach((d, i) => {
-			d.classList.toggle('active', i === current);
-			d.style.background = i === current ? slideColors[current] : '';
-		});
-	}
-
-	document.querySelector('[data-t-prev]')?.addEventListener('click', () => showSlide(current - 1));
-	document.querySelector('[data-t-next]')?.addEventListener('click', () => showSlide(current + 1));
-	dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
-
-	const testimonialSection = document.querySelector('.testimonials-section');
-	function startAutoplay() {
-		timer = setInterval(() => showSlide(current + 1), 6000);
-	}
-	function stopAutoplay() {
-		if (timer) clearInterval(timer);
-	}
 	if (slides.length > 1) {
+		const dots = Array.from(document.querySelectorAll<HTMLElement>('[data-t-dot]'));
+		const slideColors = slides.map((s) => s.querySelector<HTMLElement>('.quote-mark')?.style.color || '');
+		let current = 0;
+		let timer: ReturnType<typeof setInterval> | undefined;
+
+		function showSlide(index: number) {
+			current = (index + slides.length) % slides.length;
+			slides.forEach((s, i) => {
+				s.style.display = i === current ? '' : 'none';
+			});
+			dots.forEach((d, i) => {
+				d.classList.toggle('active', i === current);
+				d.style.background = i === current ? slideColors[current] : '';
+			});
+		}
+
+		document.querySelector('[data-t-prev]')?.addEventListener('click', () => showSlide(current - 1));
+		document.querySelector('[data-t-next]')?.addEventListener('click', () => showSlide(current + 1));
+		dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+
+		const testimonialSection = document.querySelector('.testimonials-section');
+		function startAutoplay() {
+			timer = setInterval(() => showSlide(current + 1), 6000);
+		}
+		function stopAutoplay() {
+			if (timer) clearInterval(timer);
+		}
 		startAutoplay();
 		testimonialSection?.addEventListener('mouseenter', stopAutoplay);
 		testimonialSection?.addEventListener('mouseleave', startAutoplay);
@@ -921,6 +935,15 @@ const industryTags = [
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		white-space: nowrap;
+	}
+	/* One published testimonial: a single centred quote card, no carousel chrome. */
+	.testimonials-single .testimonials-heading {
+		justify-content: center;
+	}
+	.testimonial-viewport-single {
+		max-width: 760px;
+		min-height: 0;
+		margin: 0 auto;
 	}
 	.testimonial-nav {
 		display: flex;
