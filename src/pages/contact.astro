@@ -136,6 +136,8 @@ const goodFit = [
 </html>
 
 <script>
+	import { track } from '../scripts/analytics';
+
 	const form = document.querySelector('[data-contact-form]') as HTMLFormElement | null;
 	const note = document.querySelector('[data-form-note]');
 	const submitBtn = document.querySelector('[data-submit-btn]') as HTMLButtonElement | null;
@@ -148,13 +150,15 @@ const goodFit = [
 		}
 		const body = new URLSearchParams(new FormData(form) as any).toString();
 		fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-			.then(() => {
+			.then((res) => {
+				if (!res.ok) throw new Error('HTTP ' + res.status);
 				form.reset();
 				form.querySelectorAll('input, select, textarea, button').forEach((el) => ((el as HTMLElement).style.display = 'none'));
 				if (note) {
 					note.textContent = "Thanks — your message has been sent. I'll get back to you within 1–2 business days.";
 					note.classList.add('form-note-success');
 				}
+				track('generate_lead', { form_name: 'contact' });
 			})
 			.catch(() => {
 				if (submitBtn) {

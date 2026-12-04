@@ -58,14 +58,36 @@ const jsonLd = schema ?? sitewideSchema;
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<!-- Google tag (G-DXWSC1BWQ3), installed manually as Google provides it -->
-<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=G-DXWSC1BWQ3"></script>
+<!-- Consent Mode v2 defaults. Must run before the Google tag loads. Analytics only; ad signals stay denied. -->
 <script is:inline>
 	window.dataLayer = window.dataLayer || [];
 	function gtag() {
 		dataLayer.push(arguments);
 	}
+	gtag('consent', 'default', {
+		analytics_storage: 'denied',
+		ad_storage: 'denied',
+		ad_user_data: 'denied',
+		ad_personalization: 'denied',
+		wait_for_update: 500,
+	});
+	(function () {
+		var choice = null;
+		try {
+			choice = localStorage.getItem('growpha_consent');
+		} catch (e) {}
+		if (choice === 'granted' || choice === 'denied') {
+			gtag('consent', 'update', { analytics_storage: choice });
+		}
+		// Drives the cookie banner visibility in CSS, so it never flashes for returning visitors.
+		document.documentElement.setAttribute('data-consent', choice === 'granted' || choice === 'denied' ? choice : 'unset');
+	})();
 	gtag('js', new Date());
+</script>
+<!-- Google tag (G-DXWSC1BWQ3), installed manually as Google provides it -->
+<script is:inline async src="https://www.googletagmanager.com/gtm.js?id=G-DXWSC1BWQ3"></script>
+<script>
+	import '../scripts/analytics';
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />

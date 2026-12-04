@@ -487,6 +487,8 @@ const conductedStats = [
 </html>
 
 <script>
+	import { track } from '../scripts/analytics';
+
 	const form = document.querySelector('[data-audit-form]') as HTMLFormElement | null;
 	const note = document.querySelector('[data-form-note]');
 	const submitBtn = document.querySelector('[data-submit-btn]') as HTMLButtonElement | null;
@@ -499,13 +501,15 @@ const conductedStats = [
 		}
 		const body = new URLSearchParams(new FormData(form) as any).toString();
 		fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-			.then(() => {
+			.then((res) => {
+				if (!res.ok) throw new Error('HTTP ' + res.status);
 				form.reset();
 				form.querySelectorAll('input, textarea, button, [data-form-privacy]').forEach((el) => ((el as HTMLElement).style.display = 'none'));
 				if (note) {
 					note.textContent = "Thanks — your audit request has been sent. I'll confirm scope and next steps within 1–2 business days.";
 					note.classList.add('form-note-success');
 				}
+				track('generate_lead', { form_name: 'audit_request', value: 999, currency: 'AED' });
 			})
 			.catch(() => {
 				if (submitBtn) {

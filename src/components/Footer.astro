@@ -1,6 +1,7 @@
 ---
 import Logo from '../assets/brand/growpha-logo.png';
 import { Image } from 'astro:assets';
+import ConsentBanner from './ConsentBanner.astro';
 
 const today = new Date();
 
@@ -165,11 +166,14 @@ const linkColumns = [
 				<p>&copy; {today.getFullYear()} Growpha. All rights reserved.</p>
 				<div class="footer-legal-links">
 					<a href="/privacy-policy/">Privacy Policy</a>
+					<button type="button" class="footer-cookie-btn" data-cookie-settings>Cookie settings</button>
 				</div>
 			</div>
 		</div>
 	</div>
 </footer>
+
+<ConsentBanner />
 
 <script>
 	const newsletterForm = document.querySelector('[data-newsletter-form]') as HTMLFormElement | null;
@@ -475,7 +479,22 @@ const linkColumns = [
 		text-decoration: none;
 		transition: color 0.2s;
 	}
-	.footer-legal-links a:hover {
+	.footer-legal-links a:hover,
+	.footer-cookie-btn:hover {
 		color: var(--growpha-text-primary);
+	}
+	.footer-cookie-btn {
+		padding: 0;
+		font: inherit;
+		font-size: 0.8rem;
+		color: var(--growpha-text-muted);
+		background: none;
+		border: 0;
+		cursor: pointer;
+		transition: color 0.2s;
+	}
+	.footer-cookie-btn:focus-visible {
+		outline: 2px solid var(--growpha-orange);
+		outline-offset: 3px;
 	}
 </style>
