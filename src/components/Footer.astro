@@ -185,7 +185,8 @@ const linkColumns = [
 		if (button) button.disabled = true;
 		const body = new URLSearchParams(new FormData(newsletterForm) as any).toString();
 		fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body })
-			.then(() => {
+			.then((res) => {
+				if (!res.ok) throw new Error('HTTP ' + res.status);
 				newsletterForm.reset();
 				newsletterForm.style.display = 'none';
 				if (note) {
