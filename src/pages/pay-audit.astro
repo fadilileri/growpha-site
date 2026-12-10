@@ -1,0 +1,158 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Pay for your SEO audit | Growpha"
+			description="Pay the fixed 999 AED SEO audit fee by card once your scope is confirmed."
+			noindex
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="pay-section">
+				<div class="gp-container pay-container">
+					<h1 class="pay-h1">Pay for your SEO audit</h1>
+					<p class="pay-lead">
+						Use this page after I have confirmed your scope and access by email. The fixed price is{' '}
+						<strong>999 AED, including VAT</strong>, with no other charges.
+					</p>
+
+					<div class="growpha-card pay-card">
+						<div class="pay-amount">999 AED</div>
+						<p class="pay-amount-note">Fixed-price SEO audit, paid in full before the audit starts.</p>
+						<button type="button" class="ghero-btn-primary pay-btn" data-pay-btn>Pay by card</button>
+						<p class="pay-note" data-pay-note role="status"></p>
+						<p class="pay-small">
+							You pay on Ziina's secure payment page. Growpha never sees or stores your card details.
+						</p>
+					</div>
+
+					<p class="pay-alt">
+						Prefer bank transfer, or something not working? Message{' '}
+						<a href="https://wa.me/971522418594" target="_blank" rel="noopener noreferrer">+971 52 241 8594</a>{' '}
+						or <a href="/contact/">get in touch</a>. See also the{' '}
+						<a href="/privacy-policy/">privacy policy</a>.
+					</p>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<script>
+	const btn = document.querySelector('[data-pay-btn]') as HTMLButtonElement | null;
+	const note = document.querySelector('[data-pay-note]') as HTMLElement | null;
+	const label = btn?.textContent ?? 'Pay by card';
+
+	const status = new URLSearchParams(location.search).get('status');
+	if (note && status === 'cancelled') note.textContent = 'The payment was cancelled. No money was taken. You can try again below.';
+	if (note && status === 'failed') note.textContent = 'The payment did not go through. No money was taken. You can try again below.';
+
+	btn?.addEventListener('click', async () => {
+		btn.disabled = true;
+		btn.textContent = 'Opening payment page…';
+		if (note) note.textContent = '';
+		try {
+			const res = await fetch('/api/create-payment', { method: 'POST' });
+			if (!res.ok) throw new Error('HTTP ' + res.status);
+			const data = await res.json();
+			if (!data?.url) throw new Error('No payment URL');
+			location.href = data.url;
+		} catch {
+			btn.disabled = false;
+			btn.textContent = label;
+			if (note) note.textContent = 'Could not open the payment page. Please message me on WhatsApp (+971 52 241 8594) or pay by bank transfer instead.';
+		}
+	});
+</script>
+
+<style>
+	main {
+		width: 100%;
+		max-width: none;
+		padding: 0;
+		margin: 0;
+	}
+	.pay-section {
+		background: var(--growpha-black);
+		padding: 72px 0 96px;
+	}
+	.pay-container {
+		max-width: 640px;
+	}
+	.pay-h1 {
+		font-family: var(--font-heading);
+		font-weight: 800;
+		font-size: clamp(2rem, 4vw, 2.75rem);
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+		color: var(--growpha-text-primary);
+		margin: 0 0 16px;
+	}
+	.pay-lead,
+	.pay-alt,
+	.pay-amount-note,
+	.pay-small,
+	.pay-note {
+		color: var(--growpha-text-secondary);
+		line-height: 1.7;
+	}
+	.pay-lead {
+		margin: 0 0 28px;
+	}
+	.pay-lead strong {
+		color: var(--growpha-text-primary);
+	}
+	.pay-card {
+		padding: 28px;
+		text-align: center;
+	}
+	.pay-amount {
+		font-family: var(--font-heading);
+		font-weight: 800;
+		font-size: 2.5rem;
+		color: var(--growpha-text-primary);
+	}
+	.pay-amount-note {
+		margin: 4px 0 20px;
+		font-size: 0.9375rem;
+	}
+	.pay-btn {
+		width: 100%;
+		justify-content: center;
+		cursor: pointer;
+	}
+	.pay-btn:disabled {
+		opacity: 0.7;
+		cursor: wait;
+	}
+	.pay-note {
+		margin: 14px 0 0;
+		font-size: 0.9375rem;
+	}
+	.pay-note:empty {
+		display: none;
+	}
+	.pay-small {
+		margin: 16px 0 0;
+		font-size: 0.8125rem;
+		color: var(--growpha-text-muted);
+	}
+	.pay-alt {
+		margin: 24px 0 0;
+		font-size: 0.9375rem;
+	}
+	.pay-alt a {
+		color: var(--growpha-green-bright);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+</style>

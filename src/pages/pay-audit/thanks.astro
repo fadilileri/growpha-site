@@ -1,0 +1,71 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Thanks | Growpha"
+			description="What happens after you pay for your SEO audit."
+			noindex
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="thx-section">
+				<div class="gp-container thx-container">
+					<h1 class="thx-h1">Thank you</h1>
+					<p>
+						If your payment went through, Ziina sends you a receipt by email. I will confirm by email once the payment
+						shows in my account, and then the audit starts.
+					</p>
+					<p>
+						Not sure it worked, or no receipt? Message me on{' '}
+						<a href="https://wa.me/971522418594" target="_blank" rel="noopener noreferrer">WhatsApp</a>{' '}
+						or <a href="/contact/">get in touch</a>.
+					</p>
+				</div>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		width: 100%;
+		max-width: none;
+		padding: 0;
+		margin: 0;
+	}
+	.thx-section {
+		background: var(--growpha-black);
+		padding: 72px 0 96px;
+	}
+	.thx-container {
+		max-width: 640px;
+	}
+	.thx-h1 {
+		font-family: var(--font-heading);
+		font-weight: 800;
+		font-size: clamp(2rem, 4vw, 2.75rem);
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+		color: var(--growpha-text-primary);
+		margin: 0 0 16px;
+	}
+	.thx-container p {
+		color: var(--growpha-text-secondary);
+		line-height: 1.7;
+		margin: 0 0 16px;
+	}
+	.thx-container a {
+		color: var(--growpha-green-bright);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+</style>

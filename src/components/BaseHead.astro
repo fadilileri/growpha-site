@@ -19,6 +19,8 @@ interface Props {
 	ogDescription?: string;
 	/** og:locale, e.g. 'en_AE'. */
 	locale?: string;
+	/** Adds <meta name="robots" content="noindex">. For utility pages such as the payment page. */
+	noindex?: boolean;
 	/** Full JSON-LD document for the page. Defaults to the sitewide Organization + WebSite graph. */
 	schema?: Record<string, unknown>;
 	/** og:type. Blog posts pass 'article' together with the article* props. */
@@ -42,6 +44,7 @@ const {
 	ogDescription = description,
 	locale = 'en_AE',
 	schema,
+	noindex = false,
 	ogType = 'website',
 	articlePublished,
 	articleModified,
@@ -110,6 +113,7 @@ const jsonLd = schema ?? sitewideSchema;
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={ogType} />
