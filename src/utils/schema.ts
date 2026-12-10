@@ -20,7 +20,6 @@ export const organization = {
 	url: `${SITE_URL}/`,
 	logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
 	description: 'Technical SEO, AI search optimisation and digital growth consultancy based in Dubai.',
-	telephone: '+971522418594',
 	founder: { '@id': PERSON_ID },
 	areaServed,
 };

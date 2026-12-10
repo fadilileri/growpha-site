@@ -35,9 +35,7 @@ import Footer from '../components/Footer.astro';
 					</div>
 
 					<p class="pay-alt">
-						Prefer bank transfer, or something not working? Message{' '}
-						<a href="https://wa.me/971522418594" target="_blank" rel="noopener noreferrer">+971 52 241 8594</a>{' '}
-						or <a href="/contact/">get in touch</a>. See also the{' '}
+						Prefer bank transfer, or something not working? <a href="/contact/">Get in touch</a>. See also the{' '}
 						<a href="/privacy-policy/">privacy policy</a>.
 					</p>
 				</div>
@@ -69,7 +67,7 @@ import Footer from '../components/Footer.astro';
 		} catch {
 			btn.disabled = false;
 			btn.textContent = label;
-			if (note) note.textContent = 'Could not open the payment page. Please message me on WhatsApp (+971 52 241 8594) or pay by bank transfer instead.';
+			if (note) note.textContent = 'Could not open the payment page. Please use the contact page or pay by bank transfer instead.';
 		}
 	});
 </script>
